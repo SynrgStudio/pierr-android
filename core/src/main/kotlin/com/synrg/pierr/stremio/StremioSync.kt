@@ -5,6 +5,7 @@ import com.synrg.pierr.data.MediaItem
 import com.synrg.pierr.data.MediaType
 import com.synrg.pierr.data.ProgressEntry
 import com.synrg.pierr.data.ProgressRepository
+import com.synrg.pierr.data.SavedStream
 import com.synrg.pierr.data.SettingsRepository
 import com.synrg.pierr.data.WatchlistEntry
 import com.synrg.pierr.data.WatchlistRepository
@@ -84,7 +85,9 @@ class StremioSync(
     }
 
     private suspend fun doPull(): Result = coroutineScope {
-        val remote = account.libraryGet().mapNotNull(RemoteItem::parse)
+        val raw = account.libraryGet()
+        val remote = raw.mapNotNull(RemoteItem::parse)
+        val shared = SharedStream.read(raw)
         val byKey = remote.associateBy { it.key }
 
         // Titles already known here need no lookup: their IMDb id is saved with them.
@@ -100,7 +103,7 @@ class StremioSync(
         // 1. Continue watching: the newest titles in progress on any device.
         val merged = AtomicInteger()
         remote.filter { it.inContinueWatching }.sortedByDescending { it.watchedAt }.take(MAX_CONTINUE)
-            .map { r -> async { resolve(r)?.let { if (mergeProgress(r, it)) merged.incrementAndGet() } } }
+            .map { r -> async { resolve(r)?.let { if (mergeProgress(r, it, shared[r.id])) merged.incrementAndGet() } } }
             .awaitAll()
 
         // 2. Rewound elsewhere (finished, or removed from "continue watching"): drop it here too.
@@ -150,7 +153,7 @@ class StremioSync(
     }
 
     /** Saves the remote state of [r] if it is newer than ours; true if something changed. */
-    private suspend fun mergeProgress(r: RemoteItem, item: MediaItem): Boolean {
+    private suspend fun mergeProgress(r: RemoteItem, item: MediaItem, shared: Pair<String, SavedStream>? = null): Boolean {
         if (r.duration <= 0) return false
         val (season, episode) = r.episode()
         if (item.type == MediaType.Tv && (season == null || episode == null)) return false
@@ -174,6 +177,8 @@ class StremioSync(
                 updatedAt = r.watchedAt,
                 // Newer than anything played here: it was left on another device.
                 elsewhere = r.timeOffset > 0,
+                // The source it was played with there (SharedStream), when it is for this video.
+                lastStream = shared?.takeIf { it.first == (r.videoId ?: r.id) }?.second ?: base.lastStream,
             ),
         )
         return true
@@ -350,7 +355,10 @@ class StremioSync(
                 emptyMap()
             } + (watchedBits?.let { mapOf("watched" to JsonPrimitive(it)) } ?: emptyMap()),
         )
-        account.libraryPut(listOf(JsonObject(base + mapOf("state" to newState, "_mtime" to JsonPrimitive(now)))))
+        val updated = JsonObject(base + mapOf("state" to newState, "_mtime" to JsonPrimitive(now)))
+        // The source goes along (SharedStream), so another device resumes with the same one.
+        val stream = entry.lastStream?.takeIf { !entry.finished && SharedStream.shareable(it) }
+        account.libraryPut(listOfNotNull(updated, stream?.let { SharedStream.item(imdb, videoId, it, now) }))
     }
 
     private fun libraryEntry(existing: JsonObject?, imdb: String, type: MediaType, title: String, poster: String?, inLibrary: Boolean): JsonObject {
