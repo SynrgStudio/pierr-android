@@ -107,17 +107,17 @@ class MainActivity : ComponentActivity() {
                 runCatching {
                     val magnet = shared ?: data?.toString()?.takeIf { data.scheme == "magnet" }
                     when {
-                        magnet != null -> OpenTarget.magnet(magnet)?.let { looseRequest(it.filename ?: it.infoHash!!.take(8), it) }
+                        magnet != null -> OpenTarget.magnet(magnet)?.let { looseRequest(it.filename?.let(OpenTarget::titleOf) ?: it.infoHash!!.take(8), it) }
                         data == null -> null
                         intent.type == "application/x-bittorrent" || displayName(data)?.endsWith(".torrent", ignoreCase = true) == true -> {
                             val bytes = contentResolver.openInputStream(data)?.use { it.readBytes() } ?: return@runCatching null
                             OpenTarget.torrentFile(bytes)?.let { t ->
-                                looseRequest(t.name ?: t.infoHash.take(8), SavedStream(infoHash = t.infoHash, trackers = t.trackers, filename = t.name))
+                                looseRequest(t.name?.let(OpenTarget::titleOf) ?: t.infoHash.take(8), SavedStream(infoHash = t.infoHash, trackers = t.trackers, filename = t.name))
                             }
                         }
                         else -> {
                             val name = displayName(data) ?: data.lastPathSegment ?: "video"
-                            looseRequest(name.substringBeforeLast('.'), SavedStream(url = data.toString(), filename = name))
+                            looseRequest(OpenTarget.titleOf(name), SavedStream(url = data.toString(), filename = name))
                         }
                     }
                 }.getOrNull()

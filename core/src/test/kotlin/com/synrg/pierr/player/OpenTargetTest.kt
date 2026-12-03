@@ -37,4 +37,12 @@ class OpenTargetTest {
 
     @Test
     fun brokenTorrent() = assertNull(OpenTarget.torrentFile("d4:infod4:name".toByteArray()))
+
+    @Test
+    fun titleOfFileNames() {
+        assertEquals("tears of steel 720p", OpenTarget.titleOf("tears_of_steel_720p.mov"))
+        assertEquals("Sintel 2010 1080p", OpenTarget.titleOf("Sintel.2010.1080p.mkv"))
+        assertEquals("My Movie", OpenTarget.titleOf("My Movie"))
+        assertEquals("Show S01E02", OpenTarget.titleOf("folder/Show.S01E02.mp4"))
+    }
 }

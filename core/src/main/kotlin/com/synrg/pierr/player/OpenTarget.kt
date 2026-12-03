@@ -9,6 +9,18 @@ import java.security.MessageDigest
  * drag and drop): a magnet link or a .torrent file, made into a torrent stream.
  */
 object OpenTarget {
+    /**
+     * A title for a file with nothing else to go by: "Tears.of.Steel_720p.mov" -> "Tears of Steel 720p".
+     * Dots and underscores between words become spaces; the extension goes.
+     */
+    fun titleOf(fileName: String): String {
+        val name = fileName.substringAfterLast('/').let { n ->
+            val ext = n.substringAfterLast('.', "")
+            if (ext.length in 2..4 && ext.all { it.isLetterOrDigit() } && ext.any { it.isLetter() }) n.substringBeforeLast('.') else n
+        }
+        return name.replace(Regex("[._]+"), " ").replace(Regex("\\s+"), " ").trim().ifEmpty { fileName }
+    }
+
     /** A magnet link's torrent: hash (hex, lowercase), trackers and name; null without a btih. */
     fun magnet(uri: String): SavedStream? {
         val text = uri.trim()

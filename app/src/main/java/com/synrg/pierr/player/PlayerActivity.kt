@@ -36,6 +36,7 @@ import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
 import androidx.media3.exoplayer.source.DefaultMediaSourceFactory
+import androidx.media3.session.CommandButton
 import androidx.media3.session.MediaSession
 import androidx.activity.result.contract.ActivityResultContracts
 import com.synrg.pierr.R
@@ -174,6 +175,22 @@ class PlayerActivity : ComponentActivity() {
         mediaSession = runCatching {
             MediaSession.Builder(this, player)
                 .setId("player")
+                // Android's media card and notification: 10 s back and forward where "previous" and
+                // "next" would go (there is no playlist), like the player's own buttons.
+                .setMediaButtonPreferences(
+                    listOf(
+                        CommandButton.Builder(CommandButton.ICON_SKIP_BACK_10)
+                            .setPlayerCommand(Player.COMMAND_SEEK_BACK)
+                            .setDisplayName(getString(R.string.player_skip_back))
+                            .setSlots(CommandButton.SLOT_BACK)
+                            .build(),
+                        CommandButton.Builder(CommandButton.ICON_SKIP_FORWARD_10)
+                            .setPlayerCommand(Player.COMMAND_SEEK_FORWARD)
+                            .setDisplayName(getString(R.string.player_skip_forward))
+                            .setSlots(CommandButton.SLOT_FORWARD)
+                            .build(),
+                    ),
+                )
                 // Tapping the media notification brings the player back (onNewIntent ignores it).
                 .setSessionActivity(
                     PendingIntent.getActivity(
@@ -654,7 +671,8 @@ class PlayerActivity : ComponentActivity() {
                     MediaMetadata.Builder()
                         .setTitle(request.title)
                         .setArtist(request.season?.let { s -> request.episode?.let { e -> Strings.get(R.string.common_episode_code, s, e) + (request.episodeTitle?.let { " — $it" } ?: "") } })
-                        .apply { Img.poster(request.poster, "w342")?.let { setArtworkUri(Uri.parse(it)) } }
+                        // The media card is wide: the backdrop fills it better than the poster.
+                        .apply { (Img.backdrop(request.backdrop, "w780") ?: Img.poster(request.poster, "w342"))?.let { setArtworkUri(Uri.parse(it)) } }
                         .build(),
                 )
                 .build()
