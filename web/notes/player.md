@@ -90,9 +90,15 @@ subtitles still showing; there is also a button for it.
 ## Media controls
 
 Headphone and Bluetooth buttons play and pause the video, and while a video is open Android shows its media
-controls: the media notification, the player in quick settings and on the lock screen, with the title and the
-poster (or, for a file opened from another app, its name). Tapping it brings the player back where it was. Closing
-the player removes it.
+controls: the media notification, the player in quick settings and on the lock screen, with the title, the title's
+artwork behind it, and 10 s back and forward buttons. A file opened from another app shows a clean name
+("tears of steel 720p" for `tears_of_steel_720p.mov`). Tapping it brings the player back where it was. Closing the
+player removes it.
+
+## Keep watching on another device
+
+A devices button in the player's top bar pauses and sends the position to the Stremio account right away, for
+Pierr for Windows (or the phone, from the PC) to pick up. How it works is in `stremio.md`.
 
 ## Screen lock and sleep timer
 

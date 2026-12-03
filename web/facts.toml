@@ -5,7 +5,7 @@
 [project]
 name = "Pierr for Android"
 short_name = "Pierr"
-version = "0.10.0"
+version = "0.11.0"
 released = 2026-12-03
 license = "GPL-3.0-or-later"
 platforms = ["Android 10 or later"]
@@ -40,15 +40,15 @@ icon = "icon.svg"
 [facts.apk_mb]
 value = 21.0
 unit = "MB"
-what = "size of the arm64-v8a APK of 0.10.0 as published (20,961,789 bytes), in decimal MB; it includes the torrent engine, the FFmpeg audio decoder and Google's Cast library"
-source = "GitHub release v0.10.0, asset Pierr-0.10.0-arm64-v8a.apk (SHA-256 6d93c05949294101847d4a10585ff5b5787c5af4b31bc77357a48cd3255ea4c2)"
+what = "size of the arm64-v8a APK of 0.11.0 as published (20,980,633 bytes), in decimal MB; it includes the torrent engine, the FFmpeg audio decoder and Google's Cast library"
+source = "GitHub release v0.11.0, asset Pierr-0.11.0-arm64-v8a.apk (SHA-256 f75a8e17fd7ce52946bc9af6d4b63c1698e1d92e23d26c0aabc7db4443b6b9ba)"
 date = 2026-12-03
 
 [facts.apk_x86_64_mb]
 value = 22.8
 unit = "MB"
-what = "size of the x86_64 APK of 0.10.0 as published (22,757,004 bytes), in decimal MB"
-source = "GitHub release v0.10.0, asset Pierr-0.10.0-x86_64.apk (SHA-256 b110520620667f7911d29d65500ef05391d0dda058b8dfdb123e2ae98e6aa5c3)"
+what = "size of the x86_64 APK of 0.11.0 as published (22,775,848 bytes), in decimal MB"
+source = "GitHub release v0.11.0, asset Pierr-0.11.0-x86_64.apk (SHA-256 908cbf77989b4a2c621f76f2137e746a72881ae8a011b2b70b593d6e74f55474)"
 date = 2026-12-03
 
 [facts.min_android]
@@ -113,6 +113,29 @@ unit = "tests"
 what = "JVM unit tests: Stremio's watched-marks format, the subtitle reader, intro learning, and playing on a TV (the phone's server and a DLNA conversation with a pretend TV)"
 source = "app/src/test at v0.8.0, counted"
 date = 2026-11-27
+
+# ---------------------------------------------------------------- behavior added in 0.11.0 (from the source)
+
+[facts.handoff_window_hours]
+value = 24
+unit = "hours"
+what = "how long something left on another device is offered to continue here (Home card and notification)"
+source = "data/Progress.kt (HANDOFF_WINDOW_MS) at v0.11.0"
+date = 2026-12-03
+
+[facts.handoff_check_min]
+value = 15
+unit = "minutes"
+what = "how often the background job checks the Stremio account for something left on another device, on Wi-Fi or another unmetered network"
+source = "handoff/Handoff.kt (HandoffCheckJob, PERIOD_MS) at v0.11.0"
+date = 2026-12-03
+
+[facts.dht_wait_s]
+value = 8
+unit = "s"
+what = "longest the torrent engine waits, right after it starts, to find peers through the DHT before the first torrent is added (usually well under a second)"
+source = "torrent/TorrentEngine.kt (DHT_WAIT_MS) at v0.11.0"
+date = 2026-12-03
 
 # ---------------------------------------------------------------- behavior added in 0.8.0 (from the source)
 

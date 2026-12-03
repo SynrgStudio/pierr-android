@@ -1,5 +1,15 @@
 # Changes to Pierr for Android's corpus
 
+## 2026-12-03 (0.11.0)
+
+- For Pierr for Android 0.11.0.
+- `facts.toml`: version, APK sizes; new behavior facts `handoff_window_hours`, `handoff_check_min`, `dht_wait_s`.
+- `stremio.md`: "Keep watching on another device", including the stream that travels in a hidden library record.
+- `player.md`: the media card's 10 s buttons, artwork and clean file names; the player's devices button.
+- `streams.md`: the torrent engine waits for the DHT before the first add.
+- `rules.md`: rule 7 says 0.11.0.
+- No pictures of the new card, notification or button yet.
+
 ## 2026-12-03 (0.10.0)
 
 - For Pierr for Android 0.10.0.

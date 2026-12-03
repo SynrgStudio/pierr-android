@@ -66,6 +66,9 @@ another one.
   layer. It serves the chosen file over HTTP on 127.0.0.1, and the player streams from there while it downloads;
   librqbit fetches first the pieces the player is asking for.
 - Results without trackers get a list of public trackers added, as Stremio does.
+- Right after the engine starts, it waits until the DHT has found some peers (at most `dht_wait_s` s, usually well
+  under a second) before adding the first torrent; before 0.11.0, a torrent opened in that moment, for example from
+  the "keep watching" card, could stay on "Connecting".
 - A torrent opened again later reuses what was already downloaded. After the app was closed, that data is checked
   first (a few seconds for a large file); nothing is downloaded again. Its torrent file is kept too, so it skips
   fetching the metadata from peers (about 3 s).
