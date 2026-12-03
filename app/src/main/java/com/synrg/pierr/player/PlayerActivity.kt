@@ -2,6 +2,7 @@ package com.synrg.pierr.player
 
 import android.app.PictureInPictureParams
 import android.content.Context
+import android.app.PendingIntent
 import android.content.Intent
 import android.content.res.Configuration
 import android.media.AudioManager
@@ -118,13 +119,16 @@ class PlayerActivity : ComponentActivity() {
         private const val EXTRA = "request"
         private const val PREFETCH_BEFORE_END_MS = 180_000L
 
+        /** From the media notification: show the player as it is. */
+        private const val ACTION_SHOW = "com.synrg.harbor.player.SHOW"
+
         fun intent(context: Context, request: PlaybackRequest, json: Json): Intent =
             Intent(context, PlayerActivity::class.java).putExtra(EXTRA, json.encodeToString(PlaybackRequest.serializer(), request))
     }
 
     private val graph get() = applicationContext.graph
     private lateinit var player: ExoPlayer
-    /** Headphones', Bluetooth and keyboard media keys, and Android's media controls. */
+    /** Headphones', Bluetooth and keyboard media keys, and through [PlaybackService] Android's media controls. */
     private var mediaSession: MediaSession? = null
     /** "Load a subtitle file": Android's file picker. */
     private val subtitlePicker = registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri -> uri?.let(::addSubtitleFile) }
@@ -167,7 +171,24 @@ class PlayerActivity : ComponentActivity() {
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         hideSystemBars()
         player = buildPlayer()
-        mediaSession = runCatching { MediaSession.Builder(this, player).setId("player").build() }.getOrNull()
+        mediaSession = runCatching {
+            MediaSession.Builder(this, player)
+                .setId("player")
+                // Tapping the media notification brings the player back (onNewIntent ignores it).
+                .setSessionActivity(
+                    PendingIntent.getActivity(
+                        this,
+                        0,
+                        Intent(this, PlayerActivity::class.java).setAction(ACTION_SHOW),
+                        PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT,
+                    ),
+                )
+                .build()
+        }.getOrNull()
+        mediaSession?.let { session ->
+            PlaybackService.current = session
+            runCatching { startService(Intent(this, PlaybackService::class.java)) }
+        }
         setContent {
             PierrTheme {
                 PlayerScreen(player = player, controller = this)
@@ -178,6 +199,7 @@ class PlayerActivity : ComponentActivity() {
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
+        if (intent.action == ACTION_SHOW) return
         saveProgress()
         load(intent)
     }
@@ -1001,7 +1023,9 @@ class PlayerActivity : ComponentActivity() {
         val ids = listOfNotNull(torrentId, preparedTorrent?.second?.torrentId)
         graph.scope.launch { ids.forEach { graph.torrents.close(it) } }
         player.removeListener(listener)
+        if (PlaybackService.current === mediaSession) PlaybackService.current = null
         mediaSession?.release()
+        stopService(Intent(this, PlaybackService::class.java))
         sound.release()
         player.release()
         super.onDestroy()

@@ -24,7 +24,7 @@ A fast, native movie and TV app for Android that works with your Stremio account
   - "Skip intro", learned from the first time you skip one by hand.
   - Playback speed, picture-in-picture and autoplay of the next episode.
   - Screen lock and sleep timer.
-  - Headphone and Bluetooth buttons play and pause.
+  - Media controls: headphone and Bluetooth buttons, the media notification and the lock screen.
   - Torrent streaming with librqbit.
 - **Open with:** magnet links, `.torrent` files and video files from other apps play in Pierr's player.
 - **Play on a TV:** Chromecast / Google TV (needs Google Play services) and DLNA smart TVs on the same Wi-Fi, with the phone as the remote. Torrents and downloads too.

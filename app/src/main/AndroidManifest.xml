@@ -115,6 +115,12 @@
             android:exported="false"
             android:foregroundServiceType="dataSync" />
 
+        <!-- The player's media notification, lock screen and quick settings controls (Media3). -->
+        <service
+            android:name=".player.PlaybackService"
+            android:exported="false"
+            android:foregroundServiceType="mediaPlayback" />
+
         <service
             android:name=".cast.CastService"
             android:exported="false"

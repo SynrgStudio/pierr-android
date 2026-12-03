@@ -89,8 +89,10 @@ subtitles still showing; there is also a button for it.
 
 ## Media controls
 
-Headphone and Bluetooth buttons play and pause the video. The app doesn't show media controls in the notification
-shade or on the lock screen yet.
+Headphone and Bluetooth buttons play and pause the video, and while a video is open Android shows its media
+controls: the media notification, the player in quick settings and on the lock screen, with the title and the
+poster (or, for a file opened from another app, its name). Tapping it brings the player back where it was. Closing
+the player removes it.
 
 ## Screen lock and sleep timer
 
