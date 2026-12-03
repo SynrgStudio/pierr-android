@@ -1,5 +1,15 @@
 # Changes to Pierr for Android's corpus
 
+## 2026-12-03 (0.10.0)
+
+- For Pierr for Android 0.10.0.
+- `facts.toml`: version and date, APK sizes.
+- `player.md`: media controls now include the media notification, quick settings and the lock screen (0.9.0 had
+  only the headphone and Bluetooth buttons). No picture of them yet.
+- `rules.md`: rule 7 says 0.10.0.
+- Not in the corpus on purpose: the one-time Home card that points to Pierr for Windows (it links to the page's
+  `#windows` section).
+
 ## 2026-12-03
 
 - `media/`: every screenshot taken again with 0.9.0 (they were of 0.7.0 and 0.8.0, and said Harbor), plus
