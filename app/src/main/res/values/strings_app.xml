@@ -16,6 +16,9 @@
     <string name="home_connect_title">Sign in to your Stremio account</string>
     <string name="home_connect_body">Brings over your addons, what you\'re watching and your list, just like in Stremio.</string>
     <string name="home_connect_action">Sign in</string>
+    <string name="home_windows_title">Have you tried Pierr on Windows?</string>
+    <string name="home_windows_body">The same app on your computer: sign in with your Stremio account and carry on where you left off.</string>
+    <string name="home_windows_action">Take a look</string>
     <string name="home_continue_watching">Continue watching</string>
     <string name="home_load_failed">Couldn\'t load</string>
     <string name="home_error_offline">No connection</string>

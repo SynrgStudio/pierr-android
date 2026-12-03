@@ -52,6 +52,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -100,6 +101,39 @@ private fun ConnectStremioCard(onConnect: () -> Unit, onDismiss: () -> Unit) {
     }
 }
 
+/** The Windows section of the project page. */
+private const val WINDOWS_PAGE = "https://pierr.synrgs.tech/#windows"
+
+@Composable
+private fun TryWindowsCard(onDone: () -> Unit) {
+    val uriHandler = LocalUriHandler.current
+    val shape = RoundedCornerShape(18.dp)
+    Column(
+        Modifier.padding(start = 16.dp, end = 16.dp, top = 18.dp).fillMaxWidth().clip(shape)
+            .background(PierrColors.Surface).border(1.dp, PierrColors.Outline, shape).padding(16.dp),
+    ) {
+        Text(stringResource(R.string.home_windows_title), style = MaterialTheme.typography.titleMedium)
+        Text(
+            stringResource(R.string.home_windows_body),
+            style = MaterialTheme.typography.bodySmall,
+            color = PierrColors.TextDim,
+            modifier = Modifier.padding(top = 4.dp, bottom = 14.dp),
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            PrimaryButton(
+                stringResource(R.string.home_windows_action),
+                null,
+                onClick = {
+                    runCatching { uriHandler.openUri(WINDOWS_PAGE) }
+                    onDone()
+                },
+                modifier = Modifier.weight(1f),
+            )
+            GlassButton(stringResource(R.string.common_not_now), null, onClick = onDone)
+        }
+    }
+}
+
 @Composable
 fun HomeScreen(
     vm: HomeViewModel,
@@ -112,6 +146,7 @@ fun HomeScreen(
     val state by vm.state.collectAsStateWithLifecycle()
     val continueWatching by vm.continueWatching.collectAsStateWithLifecycle()
     val offerStremio by vm.offerStremio.collectAsStateWithLifecycle()
+    val offerWindows by vm.offerWindows.collectAsStateWithLifecycle()
     val update by vm.update.collectAsStateWithLifecycle()
     val listState = rememberLazyListState()
 
@@ -132,6 +167,11 @@ fun HomeScreen(
             if (offerStremio) {
                 item(key = "stremio", contentType = "stremio") {
                     ConnectStremioCard(onConnect = onConnectStremio, onDismiss = vm::dismissStremioOffer)
+                }
+            }
+            if (offerWindows) {
+                item(key = "windows", contentType = "windows") {
+                    TryWindowsCard(onDone = vm::windowsPromptDone)
                 }
             }
             if (continueWatching.isNotEmpty()) {

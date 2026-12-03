@@ -48,6 +48,8 @@ data class Settings(
     val addonsSeeded: Boolean = false,
     /** "Not now" on the Home card that offers to link the Stremio account. */
     val stremioPromptDismissed: Boolean = false,
+    /** The Home card about Pierr for Windows was opened or dismissed: it doesn't come back. */
+    val windowsPromptDone: Boolean = false,
     /** Look for new versions on GitHub when the app opens. */
     val checkUpdates: Boolean = true,
     /** The version whose offer got "Not now": Home stays quiet until a newer one. */

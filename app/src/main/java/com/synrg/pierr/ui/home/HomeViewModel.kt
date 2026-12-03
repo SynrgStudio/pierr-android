@@ -17,6 +17,7 @@ import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
@@ -41,6 +42,9 @@ data class HomeState(
     val error: String? = null,
 )
 
+/** How long the app has been open before Home shows the card about Pierr for Windows. */
+private const val WINDOWS_CARD_DELAY_MS = 2 * 60_000L
+
 class HomeViewModel(private val graph: AppGraph) : ViewModel() {
     private val _state = MutableStateFlow(HomeState())
     val state: StateFlow<HomeState> = _state
@@ -63,8 +67,26 @@ class HomeViewModel(private val graph: AppGraph) : ViewModel() {
         if (state is UpdateState.Available && state.release.version == settings.dismissedUpdate) UpdateState.Idle else state
     }.stateIn(viewModelScope, SharingStarted.Eagerly, UpdateState.Idle)
 
+    /** Set a while after the app opens, so the Windows card doesn't greet people at the door. */
+    private val windowsDue = MutableStateFlow(false)
+
+    /**
+     * The card about Pierr for Windows: once, a couple of minutes into a visit, and only when Home
+     * has no other card (an update, the Stremio offer) to show.
+     */
+    val offerWindows: StateFlow<Boolean> = combine(windowsDue, graph.settings.state, update) { due, settings, update ->
+        due && !settings.windowsPromptDone && update is UpdateState.Idle &&
+            (settings.stremioAuthKey != null || settings.stremioPromptDismissed)
+    }.distinctUntilChanged().stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
+    fun windowsPromptDone() = graph.settings.update { it.copy(windowsPromptDone = true) }
+
     init {
         load()
+        viewModelScope.launch {
+            delay(WINDOWS_CARD_DELAY_MS)
+            windowsDue.value = true
+        }
         viewModelScope.launch { graph.addons.seedDefaultsIfNeeded() }
         // Reload when the metadata language or the TMDB key (which picks the source) changes in Settings.
         viewModelScope.launch {
