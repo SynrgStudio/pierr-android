@@ -1,7 +1,12 @@
 # Changes to Pierr for Android's corpus
 
-## Unreleased (for 0.9.0)
+## 2026-12-02
 
+- For Pierr for Android 0.9.0, the first release with the name Pierr inside the app.
+- `facts.toml`: version and date, APK sizes. The counts (strings, lines, files, tests) are still those of 0.8.0.
+- `overview.md`: "Open with".
+- `player.md`: subtitle files from the phone, media controls.
+- `streams.md`: playing from other apps; what happens to a torrent's data after the app is closed.
 - The app is now called Pierr (it was Harbor until 0.8.0):
   - `facts.toml`: `name`, `short_name`, and the repo, download and releases links (the repo is now
     `SynrgStudio/pierr-android`); `inspired_by` is gone; `site` is now `https://pierr.synrgs.tech`.

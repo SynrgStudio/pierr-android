@@ -57,6 +57,8 @@ another one.
 - **Direct links** play as they are.
 - **Torrents** play through the built-in engine (below).
 - **External links** (an addon that points to a website) are listed but can't be played in the app.
+- **From other apps:** "Open with" or "Share" on a magnet link, a `.torrent` file or a video file plays it in the
+  app's player, without a title page.
 
 ## The torrent engine
 
@@ -64,7 +66,9 @@ another one.
   layer. It serves the chosen file over HTTP on 127.0.0.1, and the player streams from there while it downloads;
   librqbit fetches first the pieces the player is asking for.
 - Results without trackers get a list of public trackers added, as Stremio does.
-- A torrent opened again later reuses what was already downloaded.
+- A torrent opened again later reuses what was already downloaded. After the app was closed, that data is checked
+  first (a few seconds for a large file); nothing is downloaded again. Its torrent file is kept too, so it skips
+  fetching the metadata from peers (about 3 s).
 - The cache is capped: folders untouched for 2 days are removed, then the oldest above `torrent_cache_gb` GiB.
 
 ## Mobile data

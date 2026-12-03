@@ -38,6 +38,7 @@ A side panel (it doesn't cover the whole picture) with three tabs: Audio, Subtit
 - **Subtitle sync:** ±0.1 s and ±0.5 s buttons, saved for that video. Implemented by wrapping Media3's text
   renderer and shifting its clock, since the renderer itself can't be subclassed.
 - **Size:** Small, Normal, Large or Huge, in Settings.
+- **From a file:** "Load a subtitle file" picks an SRT, WebVTT or ASS/SSA file from the phone and shows it at once.
 - **Style:** text color (white, yellow or light blue), edge (outline, shadow or a dark box), font (normal, bold or
   serif) and height on screen (low, normal, or higher, above subtitles burned into the picture), with a live preview
   in Settings → Playback. Colors and positions a subtitle file sets itself (signs in anime) are kept.
@@ -85,6 +86,11 @@ The button stands on its own over the picture, like the next-episode card.
 
 Leaving the app while a video plays shrinks it to a floating window (Android's auto-enter on 12 and later), with
 subtitles still showing; there is also a button for it.
+
+## Media controls
+
+Headphone and Bluetooth buttons, and Android's media controls (lock screen, notification shade), play and pause
+the video, with its title, episode and poster.
 
 ## Screen lock and sleep timer
 

@@ -19,6 +19,7 @@ independent project.
 - **Its own player:** gestures, audio and subtitle tracks (from the file or from subtitle addons), subtitle sync
   and style, a second subtitle in another language, night mode, clearer dialogue and volume boost, "Skip intro"
   learned from you, speed, picture-in-picture, autoplay of the next episode, screen lock and a sleep timer.
+- **Open with:** magnet links, `.torrent` files and video files from other apps play in its player.
 - **Play on a TV:** Chromecasts and DLNA smart TVs on the same Wi-Fi, with the phone as the remote.
 - **Continue tab:** what you're halfway through, new episodes of the series you follow and what's coming soon.
   A notification when a followed series gets a new episode, and a home screen widget.

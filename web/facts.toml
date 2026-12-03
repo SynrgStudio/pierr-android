@@ -5,8 +5,8 @@
 [project]
 name = "Pierr for Android"
 short_name = "Pierr"
-version = "0.8.0"
-released = 2026-11-27
+version = "0.9.0"
+released = 2026-12-02
 license = "GPL-3.0-or-later"
 platforms = ["Android 10 or later"]
 abis = ["arm64-v8a (phones)", "x86_64 (emulators and Chromebooks)"]
@@ -38,18 +38,18 @@ icon = "icon.svg"
 # ---------------------------------------------------------------- the release
 
 [facts.apk_mb]
-value = 20.6
+value = 20.9
 unit = "MB"
-what = "size of the arm64-v8a APK of 0.8.0 as published (20,580,398 bytes), in decimal MB; it includes the torrent engine, the FFmpeg audio decoder and Google's Cast library"
-source = "GitHub release v0.8.0, asset Harbor-0.8.0-arm64-v8a.apk (SHA-256 6e2a38b947319da919c0de1236f5b84a9657bca3a1a2fe91a7083667f489caad)"
-date = 2026-11-27
+what = "size of the arm64-v8a APK of 0.9.0 as published (20,879,157 bytes), in decimal MB; it includes the torrent engine, the FFmpeg audio decoder and Google's Cast library"
+source = "GitHub release v0.9.0, asset Pierr-0.9.0-arm64-v8a.apk (SHA-256 31d0feee6837415c304256070c6e57a50e4aa7a1a9864857add3e270376df0a5)"
+date = 2026-12-02
 
 [facts.apk_x86_64_mb]
-value = 22.4
+value = 22.7
 unit = "MB"
-what = "size of the x86_64 APK of 0.8.0 as published (22,375,693 bytes), in decimal MB"
-source = "GitHub release v0.8.0, asset Harbor-0.8.0-x86_64.apk (SHA-256 227d2686d5ed22a38670fef85c8a41d52c99e810a283489ceb4d1d3564e7498b)"
-date = 2026-11-27
+what = "size of the x86_64 APK of 0.9.0 as published (22,674,372 bytes), in decimal MB"
+source = "GitHub release v0.9.0, asset Pierr-0.9.0-x86_64.apk (SHA-256 7c1b8d07e2caf6383d084aa0bdacd6c9c75d056194aa3944a97e7f55d0d3e705)"
+date = 2026-12-02
 
 [facts.min_android]
 value = 10
