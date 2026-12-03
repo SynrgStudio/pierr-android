@@ -7,7 +7,7 @@ updated: 2026-11-27
 Media3 (ExoPlayer) with Jellyfin's FFmpeg audio decoder, in its own landscape activity, with controls written in
 Compose. Pictures: `player.jpg`, `player-subtitles.jpg`, `player-tracks.jpg`, `player-brightness.jpg`,
 `player-seek.jpg`, `player-sleep-timer.jpg`, `player-lock.jpg`, `pip.jpg`, `player-second-subtitle.jpg`,
-`player-sound.jpg`, `settings-subtitle-style.jpg`.
+`player-sound.jpg`, `settings-subtitle-style.jpg`, `player-subtitle-file.jpg`.
 
 ## Formats
 
@@ -89,8 +89,8 @@ subtitles still showing; there is also a button for it.
 
 ## Media controls
 
-Headphone and Bluetooth buttons, and Android's media controls (lock screen, notification shade), play and pause
-the video, with its title, episode and poster.
+Headphone and Bluetooth buttons play and pause the video. The app doesn't show media controls in the notification
+shade or on the lock screen yet.
 
 ## Screen lock and sleep timer
 

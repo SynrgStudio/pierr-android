@@ -1,5 +1,13 @@
 # Changes to Pierr for Android's corpus
 
+## 2026-12-03
+
+- `media/`: every screenshot taken again with 0.9.0 (they were of 0.7.0 and 0.8.0, and said Harbor), plus
+  `player-subtitle-file.jpg`. The comment and `what` fields in `facts.toml` follow them.
+- `player.md`: media controls are only the headphone and Bluetooth buttons. 0.9.0 shows no controls in the
+  notification shade or on the lock screen, as its release notes first said.
+- `rules.md`: rule 7 says 0.9.0.
+
 ## 2026-12-02
 
 - For Pierr for Android 0.9.0, the first release with the name Pierr inside the app.

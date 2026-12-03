@@ -342,7 +342,7 @@ source = "derived from the [phone] display rate"
 date = 2026-11-25
 
 # ---------------------------------------------------------------- pictures
-# Screenshots of 0.7.0 on the project's Android 15 emulator (1080 x 2400, 420 dpi), 2026-11-26, status bar in demo
+# Screenshots of 0.9.0 on the project's Android 15 emulator (1080 x 2400, 420 dpi), 2026-12-02, status bar in demo
 # mode. No Stremio account is signed in. The player and stream pictures use Tears of Steel, the Blender
 # Foundation's open movie (CC BY 3.0, (c) Blender Foundation | mango.blender.org), served by a small local addon
 # named "Open Movies" made only for these pictures; it is not part of Pierr. Posters and artwork come from TMDB.
@@ -391,6 +391,10 @@ what = "the player without controls, showing a subtitle"
 file = "player-tracks.jpg"
 what = "the side panel for audio, subtitles and speed; online subtitles numbered per language"
 
+[media.player_subtitle_file]
+file = "player-subtitle-file.jpg"
+what = "the player's Subtitles tab: second subtitle, Off, \"Load a subtitle file\" and the online subtitles"
+
 [media.player_brightness]
 file = "player-brightness.jpg"
 what = "the brightness gesture (vertical swipe on the left half) with its level"
@@ -421,7 +425,7 @@ what = "the Continue tab further down: Coming soon, with release days"
 
 [media.my_list]
 file = "my-list.jpg"
-what = "My list, with the Downloads button"
+what = "My list, with the Downloads and stats buttons"
 
 [media.downloads]
 file = "downloads.jpg"
@@ -433,11 +437,11 @@ what = "Settings: Stremio sign-in and the stream addons (OpenSubtitles v3 and th
 
 [media.settings_playback]
 file = "settings-playback.jpg"
-what = "Settings: preferred audio and subtitles, subtitle size, autoplay, mobile data and downloads"
+what = "Settings: Playback: preferred audio and subtitles, subtitle size and the start of subtitle style"
 
 [media.settings_metadata_updates]
 file = "settings-metadata-updates.jpg"
-what = "Settings: notifications, metadata language, optional TMDB key and updates"
+what = "Settings: notifications, metadata language, optional TMDB key, Backup and the start of Updates"
 
 [media.spanish_continue]
 file = "spanish-continue.jpg"
@@ -457,7 +461,7 @@ what = "a title page with its saga in release order (\"You are here\") above the
 
 [media.settings_subtitle_style]
 file = "settings-subtitle-style.jpg"
-what = "Settings: subtitle style (color, edge, font, height) with its live preview"
+what = "Settings: subtitle style (color, edge, font, height) with its live preview, autoplay and mobile data"
 
 [media.settings_automatic]
 file = "settings-automatic.jpg"
@@ -465,7 +469,7 @@ what = "Settings: \"Play the best stream right away\" with its limits, smart dow
 
 [media.settings_backup]
 file = "settings-backup.jpg"
-what = "Settings: Backup (export and import), with the metadata language including Portuguese"
+what = "Settings: Backup (export and import), with the metadata language including Portuguese, Updates and the version (Pierr for Android 0.9.0)"
 
 [media.player_second_subtitle]
 file = "player-second-subtitle.jpg"
