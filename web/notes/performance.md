@@ -39,6 +39,6 @@ measured again, so these are the numbers of 0.2.0, not of the current release.
 - **Home opens full:** it draws the last cached rows immediately and refreshes behind them.
 - **Title pages open instantly** with what the poster already knew, and fill in as data arrives.
 - **The top bar no longer redraws on every frame of a scroll.**
-- **Images:** decoded at the size they're shown, with memory and disk caches (`HarborApp.kt`).
+- **Images:** decoded at the size they're shown, with memory and disk caches (`PierrApp.kt`).
 - **Startup work off the main thread:** stores are loaded in the background so the first frame never waits on disk.
 - **No database or dependency-injection framework** to initialize (`decisions.md`).

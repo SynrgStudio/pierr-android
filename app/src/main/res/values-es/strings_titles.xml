@@ -70,7 +70,7 @@
     <!-- Continue watching -->
     <string name="continue_title">Seguir viendo</string>
     <string name="continue_empty_title">Nada a medio ver</string>
-    <string name="continue_empty_text">Lo que empieces a ver aparece acá, también lo que mires en Stremio o en Harbor de la PC. Los episodios nuevos de tus series también.</string>
+    <string name="continue_empty_text">Lo que empieces a ver aparece acá, también lo que mires en Stremio. Los episodios nuevos de tus series también.</string>
     <string name="continue_nothing_now">Nada a medio ver por ahora.</string>
     <string name="continue_coming_soon">Próximamente</string>
     <string name="continue_new_badge">NUEVO</string>

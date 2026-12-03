@@ -1,6 +1,6 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
-// Harbor without Android: Stremio (account, addons, sync), metadata (TMDB, Wikidata), progress,
+// Pierr without Android: Stremio (account, addons, sync), metadata (TMDB, Wikidata), progress,
 // settings and lists, subtitles, and the DLNA side of "Play on a TV". Plain Kotlin on the JVM, so
 // any app built on the JVM (the Android app today) uses it as is. No Android imports here.
 plugins {

@@ -1,4 +1,4 @@
-﻿# Builds, installs and opens Harbor on a device.
+﻿# Builds, installs and opens Pierr on a device.
 #   .\scripts\run.ps1                         # debug build on the emulator (emulator-5590)
 #   .\scripts\run.ps1 -Release -Serial <ip:port>   # fast build on the phone (wireless debugging)
 param([string]$Serial = 'emulator-5590', [switch]$Release, [switch]$NoBuild)

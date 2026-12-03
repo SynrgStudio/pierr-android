@@ -1,5 +1,5 @@
 <resources>
-    <style name="Theme.Harbor" parent="android:Theme.Material.NoActionBar">
+    <style name="Theme.Pierr" parent="android:Theme.Material.NoActionBar">
         <item name="android:windowBackground">@color/bg</item>
         <item name="android:colorBackground">@color/bg</item>
         <item name="android:statusBarColor">@android:color/transparent</item>
@@ -8,7 +8,7 @@
         <item name="android:windowLightNavigationBar">false</item>
     </style>
 
-    <style name="Theme.Harbor.Player">
+    <style name="Theme.Pierr.Player">
         <item name="android:windowBackground">@android:color/black</item>
         <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
     </style>

@@ -6,7 +6,7 @@ updated: 2026-11-27
 
 ## Content
 
-- Harbor for Android doesn't host, index, link to or provide any movie or show. It is a client: it shows metadata
+- Pierr for Android doesn't host, index, link to or provide any movie or show. It is a client: it shows metadata
   from TMDB and plays what the addons the user configured return.
 - It ships no stream addons (`bundled_stream_addons`). The only addon it adds by itself is OpenSubtitles v3, for
   subtitles, the same one every new Stremio account has.
@@ -14,7 +14,7 @@ updated: 2026-11-27
 
 ## Data and accounts
 
-- **No Harbor account and no Harbor server.** Settings, progress, lists and downloads live on the phone; with a
+- **No Pierr account and no Pierr server.** Settings, progress, lists and downloads live on the phone; with a
   Stremio account, progress, library and watched marks also go to the user's own Stremio account.
 - **The Stremio password is never stored:** it is used once to start a session, and only the session key is kept.
 - **No analytics, ads, crash reporting or tracking libraries** in the app's own code. No API keys in the APK

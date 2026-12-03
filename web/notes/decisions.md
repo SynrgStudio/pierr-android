@@ -17,11 +17,11 @@ Kotlin and Jetpack Compose, written from scratch for Android rather than wrappin
 
 ## The Stremio account is the backend
 
-There are no Harbor accounts and no Harbor servers. Signing in uses the user's Stremio account, and the app reads
+There are no Pierr accounts and no Pierr servers. Signing in uses the user's Stremio account, and the app reads
 and writes the same data Stremio does (`stremio.md`).
 
-- **Why:** people already keep their addons, progress and library there, and Stremio and Harbor desktop already
-  read it. Using it means nothing to migrate, nothing to run, and a movie paused on the phone continues on the
+- **Why:** people already keep their addons, progress and library there, and Stremio already
+  reads it. Using it means nothing to migrate, nothing to run, and a movie paused on the phone continues on the
   computer.
 - **Watched marks use Stremio's own format** (a compressed bitfield over the episode list), checked by unit tests
   against stremio-core's own examples, so marks set on the phone land on the same episodes in Stremio.
@@ -31,7 +31,7 @@ and writes the same data Stremio does (`stremio.md`).
 The app adds exactly one addon by itself, OpenSubtitles v3 (subtitles only, the same one every new Stremio account
 has). Stream sources come only from the user: from their Stremio account, by URL, or through a `stremio://` link.
 
-- **Why:** Harbor is a client. What it plays is whatever the user's own addons return; the app doesn't choose,
+- **Why:** Pierr is a client. What it plays is whatever the user's own addons return; the app doesn't choose,
   recommend or ship sources.
 
 ## Metadata with nothing to set up
@@ -44,9 +44,9 @@ TMDB's recommendations. Both modes use TMDB ids, so progress and the list don't 
   APK can be pulled out and abused by anyone, and asking a new user to register before seeing anything loses them.
   The APK carries no API keys at all (`api_keys_in_apk`).
 
-## The same torrent engine as the desktop app, behind a small door
+## The torrent engine, behind a small door
 
-Torrents play through librqbit, the Rust engine Harbor desktop also uses, compiled for Android (arm64-v8a and
+Torrents play through librqbit, a Rust torrent engine, compiled for Android (arm64-v8a and
 x86_64). Kotlin calls into Rust only to start the engine (`rust_glue_lines` lines of Rust); everything else (adding
 a torrent, picking the file, limits, stats) goes through librqbit's own HTTP API on 127.0.0.1.
 
@@ -60,7 +60,7 @@ a torrent, picking the file, limits, stats) goes through librqbit's own HTTP API
 The player is Media3 (ExoPlayer) with Jellyfin's FFmpeg audio decoder, so DTS and TrueHD tracks, common in movie
 files, play instead of going silent.
 
-- **Consequence:** that decoder is GPL-3.0, so Harbor for Android is GPL-3.0-or-later.
+- **Consequence:** that decoder is GPL-3.0, so Pierr for Android is GPL-3.0-or-later.
 
 ## Small files instead of a database
 

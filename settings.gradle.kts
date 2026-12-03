@@ -12,7 +12,7 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "Harbor"
+rootProject.name = "Pierr"
 include(":core")
 include(":app")
 include(":baselineprofile")

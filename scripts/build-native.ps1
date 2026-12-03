@@ -26,7 +26,7 @@ foreach ($a in $Abi) {
     if ($code -ne 0) { throw "Build failed for $a" }
     $out = Join-Path $ProjectRoot "app\src\main\jniLibs\$a"
     New-Item -ItemType Directory -Force $out | Out-Null
-    Copy-Item (Join-Path $ProjectRoot "native\target\$t\release\libharbor_torrent.so") $out -Force
-    $size = [math]::Round((Get-Item (Join-Path $out 'libharbor_torrent.so')).Length / 1MB, 1)
+    Copy-Item (Join-Path $ProjectRoot "native\target\$t\release\libpierr_torrent.so") $out -Force
+    $size = [math]::Round((Get-Item (Join-Path $out 'libpierr_torrent.so')).Length / 1MB, 1)
     "$a done ($size MB)"
 }

@@ -119,4 +119,5 @@
     <string name="cast_back_to_phone">Watch on the phone</string>
     <string name="cast_stop">Stop</string>
     <string name="cast_channel">Playing on a TV</string>
+    <string name="subs_from_file">Load a subtitle file</string>
 </resources>

@@ -1,12 +1,11 @@
 ---
-title: What Harbor for Android is
+title: What Pierr for Android is
 status: stable
 updated: 2026-11-27
 ---
 
-Harbor for Android is a native Android app for movies and TV shows that works with a Stremio account. It is an
-independent project inspired by the Harbor desktop app (HarborCommunity/Harbor), which has no phone version; it is
-not made by the Harbor desktop team and doesn't share code with it.
+Pierr for Android is a native Android app for movies and TV shows that works with a Stremio account. It is an
+independent project.
 
 ## What it does
 
@@ -14,7 +13,7 @@ not made by the Harbor desktop team and doesn't share code with it.
   popular, new and genre titles; title pages with seasons, episodes, cast, the saga a movie belongs to and similar
   titles; a page for every actor and director; search. With a TMDB key, where a title streams legally.
 - **Your Stremio account:** sign in once and your addons, Continue watching, library ("My list") and watched
-  episodes come along. Changes go back to the account, so Stremio and Harbor desktop see them too.
+  episodes come along. Changes go back to the account, so Stremio sees them too.
 - **Streams:** every addon on the account is asked at once, and each one's streams show up as soon as it answers,
   sorted and filterable by quality. Direct links and torrents both play inside the app.
 - **Its own player:** gestures, audio and subtitle tracks (from the file or from subtitle addons), subtitle sync
@@ -39,7 +38,7 @@ TMDB), but there is nothing to play.
 
 ## Who it's for
 
-People who use Stremio or Harbor on a computer and want the same library on their phone, in an app built for a
+People who use Stremio on a computer and want the same library on their phone, in an app built for a
 phone: one hand, portrait browsing, landscape playback, gestures, offline downloads, and mobile data that doesn't
 get eaten by a torrent.
 

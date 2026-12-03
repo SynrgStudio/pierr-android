@@ -51,7 +51,7 @@ metadata addon, usually Cinemeta, just as Stremio does.
   has unit tests that decode and encode stremio-core's own examples.
 - Marks can be set per episode, per season, or for a movie, from the title page and from Continue.
 
-## Desktop
+## Other devices
 
-Harbor desktop uses the same account data, so the phone, the desktop app and Stremio all see the same Continue
-watching, list and watched marks.
+Stremio on any device uses the same account data, so the phone and Stremio see the same Continue watching, list and
+watched marks.

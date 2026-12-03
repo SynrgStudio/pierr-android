@@ -1,4 +1,4 @@
-# What is never published about Harbor for Android
+# What is never published about Pierr for Android
 
 These rules come before everything else in this corpus.
 
@@ -6,20 +6,20 @@ These rules come before everything else in this corpus.
    release group or debrid service, and never show a torrent or release name in a picture. Say "your addons" or
    "the addons on your Stremio account". The only addons that can be named are OpenSubtitles v3 (it ships with the
    app), Cinemeta (Stremio's metadata addon) and the TMDB addon.
-   *Why: Harbor is a client. Naming sources reads as recommending them, and that is not what the app is.*
+   *Why: Pierr is a client. Naming sources reads as recommending them, and that is not what the app is.*
 
 2. **Never promise content.** No "free movies", "watch anything", "every movie and show" or similar. The app shows
    metadata and plays what the user's own addons return; say so plainly where it fits, and say that it ships no
    stream addons.
    *Why: it is true, and it is the line between a player and a piracy tool.*
 
-3. **Not the official Harbor, and not Stremio.** It is an independent app "inspired by the Harbor desktop app" and
-   "works with your Stremio account". Don't call it the official Harbor app or Harbor's mobile version, don't use
-   HarborCommunity's or Stremio's logos, and don't imply either project made, endorses or supports it.
-   *Why: neither did.*
+3. **Not Stremio.** It is an independent app that "works with your Stremio account". Don't use Stremio's logo and
+   don't imply Stremio made, endorses or supports it.
+   *Why: it didn't.*
 
-4. **Nothing about other projects' history or status.** Don't describe what happened to Harbor desktop, its team or
-   Stremio, legal or otherwise.
+4. **Nothing about other projects' history or status.** Don't describe what happened to other apps, their teams or
+   Stremio, legal or otherwise. The app was called Harbor until 0.8.0: the page uses only the name Pierr and doesn't
+   compare it with, or link it to, the Harbor desktop app.
    *Why: it isn't ours to tell, and it isn't about this app.*
 
 5. **Only measured numbers.** Every number on the page is a `fact`. The phone performance numbers are from 0.1.0
@@ -38,7 +38,7 @@ These rules come before everything else in this corpus.
      durian.blender.org".
    - Posters, artwork and metadata come from TMDB: the page carries "This product uses the TMDB API but is not
      endorsed or certified by TMDB."
-   - "Open Movies", the addon in the pictures, was made only to take them; it is not part of Harbor and must not be
+   - "Open Movies", the addon in the pictures, was made only to take them; it is not part of Pierr and must not be
      presented as one of its features or as an addon to install. The same goes for the TV in the "Play on a TV"
      pictures: a pretend DLNA TV on a PC (`scripts/fake-tv.py`), named like a real one.
    - "Where to watch" data is JustWatch's, through TMDB: wherever the page shows or describes it, it says so (the

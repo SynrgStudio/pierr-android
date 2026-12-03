@@ -6,7 +6,7 @@
 param([switch]$Window, [int]$Port = 5590, [string]$Gpu = 'host')
 . "$PSScriptRoot\env.ps1"
 
-$avd = 'HarborTest35'
+$avd = 'PierrTest35'
 $serial = "emulator-$Port"
 $image = 'system-images;android-35;default;x86_64'
 New-Item -ItemType Directory -Force $env:ANDROID_AVD_HOME | Out-Null

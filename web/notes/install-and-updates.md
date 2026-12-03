@@ -22,7 +22,7 @@ Picture: `settings-metadata-updates.jpg` (the Updates section).
 3. The file's SHA-256 is checked against the digest GitHub publishes for that asset. A file that doesn't match is
    discarded ("The download arrived damaged; try again") and never installed.
 4. Android's PackageInstaller installs it over the current version: progress, list, settings and downloads stay.
-   The first time, Android asks to allow Harbor to install apps; afterwards, on Android 12 and later, updates may
+   The first time, Android asks to allow Pierr to install apps; afterwards, on Android 12 and later, updates may
    install without another prompt.
 
 The notice can be turned off in Settings. A build flag (`SELF_UPDATE`) disables the updater entirely for builds

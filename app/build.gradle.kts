@@ -14,19 +14,21 @@ plugins {
 val localProps = Properties().apply {
     rootProject.file("local.properties").takeIf { it.exists() }?.inputStream()?.use { load(it) }
 }
-val releaseStore: String? = localProps.getProperty("harbor.signing.storeFile")
+val releaseStore: String? = localProps.getProperty("pierr.signing.storeFile")
 
 android {
-    namespace = "com.synrg.harbor"
+    namespace = "com.synrg.pierr"
     compileSdk = 36
 
     defaultConfig {
+        // Still Harbor's: Android ties the installed app and its data to this id, so copies installed
+        // as Harbor update to Pierr in place. Never shown to anyone.
         applicationId = "com.synrg.harbor"
         minSdk = 29
         targetSdk = 36
-        // -Pharbor.versionCode/-Pharbor.versionName build an "older" copy to test the in-app updater.
-        versionCode = providers.gradleProperty("harbor.versionCode").orNull?.toInt() ?: 12
-        versionName = providers.gradleProperty("harbor.versionName").orNull ?: "0.8.0"
+        // -Ppierr.versionCode/-Ppierr.versionName build an "older" copy to test the in-app updater.
+        versionCode = providers.gradleProperty("pierr.versionCode").orNull?.toInt() ?: 14
+        versionName = providers.gradleProperty("pierr.versionName").orNull ?: "0.9.0"
         // In-app updates from GitHub Releases; a store build (F-Droid) would turn this off.
         buildConfigField("boolean", "SELF_UPDATE", "true")
     }
@@ -35,9 +37,9 @@ android {
         if (releaseStore != null) {
             create("release") {
                 storeFile = file(releaseStore)
-                storePassword = localProps.getProperty("harbor.signing.storePassword")
-                keyAlias = localProps.getProperty("harbor.signing.keyAlias")
-                keyPassword = localProps.getProperty("harbor.signing.keyPassword")
+                storePassword = localProps.getProperty("pierr.signing.storePassword")
+                keyAlias = localProps.getProperty("pierr.signing.keyAlias")
+                keyPassword = localProps.getProperty("pierr.signing.keyPassword")
                 enableV2Signing = true
                 enableV3Signing = true
             }
@@ -120,6 +122,7 @@ dependencies {
 
     implementation(libs.media3.exoplayer)
     implementation(libs.media3.ui)
+    implementation(libs.media3.session)
     implementation(libs.media3.datasource.okhttp)
     implementation(libs.media3.ffmpeg)
 

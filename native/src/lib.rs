@@ -1,4 +1,4 @@
-//! Harbor's torrent engine for Android: librqbit (the same engine as Harbor desktop) plus its
+//! Pierr's torrent engine for Android: librqbit plus its
 //! HTTP API bound to 127.0.0.1. Kotlin only calls `start`; everything else (add a magnet,
 //! stream a file with Range requests, stats) goes through the HTTP API.
 
@@ -22,7 +22,7 @@ fn runtime() -> &'static tokio::runtime::Runtime {
     RUNTIME.get_or_init(|| {
         tokio::runtime::Builder::new_multi_thread()
             .worker_threads(4)
-            .thread_name("harbor-rqbit")
+            .thread_name("pierr-rqbit")
             .enable_all()
             .build()
             .expect("tokio runtime")
@@ -51,7 +51,7 @@ fn start_engine(output_dir: PathBuf, state_dir: PathBuf) -> anyhow::Result<u16> 
             listen: Some(ListenerOptions::default()),
             persistence: None,
             fastresume: false,
-            client_name_and_version: Some("Harbor-Android/0.1".to_string()),
+            client_name_and_version: Some("Pierr-Android/0.1".to_string()),
             ..Default::default()
         };
         let session = Session::new_with_opts(output_dir, opts).await?;
@@ -74,7 +74,7 @@ fn string(env: &mut JNIEnv, s: &JString) -> anyhow::Result<String> {
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_synrg_harbor_torrent_NativeEngine_start(
+pub extern "system" fn Java_com_synrg_pierr_torrent_NativeEngine_start(
     mut env: JNIEnv,
     _class: JClass,
     output_dir: JString,
@@ -99,7 +99,7 @@ pub extern "system" fn Java_com_synrg_harbor_torrent_NativeEngine_start(
 }
 
 #[no_mangle]
-pub extern "system" fn Java_com_synrg_harbor_torrent_NativeEngine_lastError(
+pub extern "system" fn Java_com_synrg_pierr_torrent_NativeEngine_lastError(
     env: JNIEnv,
     _class: JClass,
 ) -> jstring {

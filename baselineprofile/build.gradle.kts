@@ -7,7 +7,7 @@ plugins {
 }
 
 android {
-    namespace = "com.synrg.harbor.baselineprofile"
+    namespace = "com.synrg.pierr.baselineprofile"
     compileSdk = 36
 
     defaultConfig {

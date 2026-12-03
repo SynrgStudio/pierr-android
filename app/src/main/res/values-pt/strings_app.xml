@@ -11,7 +11,7 @@
     <string name="app_shortcut_long">Continuar: %1$s</string>
 
     <string name="home_connect_title">Entre na sua conta do Stremio</string>
-    <string name="home_connect_body">Traz seus addons, o que você está assistindo e sua lista, igual ao Stremio e ao Harbor no computador.</string>
+    <string name="home_connect_body">Traz seus addons, o que você está assistindo e sua lista, igual ao Stremio.</string>
     <string name="home_connect_action">Entrar</string>
     <string name="home_continue_watching">Continuar assistindo</string>
     <string name="home_load_failed">Não foi possível carregar</string>
@@ -39,11 +39,11 @@
 
     <string name="update_available">Nova versão disponível: %1$s</string>
     <string name="update_action">Atualizar</string>
-    <string name="update_downloading">Baixando o Harbor %1$s…</string>
+    <string name="update_downloading">Baixando o Pierr %1$s…</string>
     <string name="update_permission_title">É preciso uma permissão para instalar</string>
-    <string name="update_permission_body">O Android precisa que \"Instalar apps desconhecidos\" esteja ativado para o Harbor. Ative e volte: a instalação continua sozinha.</string>
+    <string name="update_permission_body">O Android precisa que \"Instalar apps desconhecidos\" esteja ativado para o Pierr. Ative e volte: a instalação continua sozinha.</string>
     <string name="update_open_android_settings">Abrir configurações do Android</string>
-    <string name="update_installing">Instalando o Harbor %1$s…</string>
+    <string name="update_installing">Instalando o Pierr %1$s…</string>
     <string name="update_installing_body">Confirme no aviso do Android. O app fecha quando terminar; abra de novo.</string>
     <string name="update_failed">Não foi possível atualizar</string>
     <string name="update_error_github">O GitHub respondeu %1$d</string>
@@ -56,7 +56,7 @@
 
     <string name="settings_title">Ajustes</string>
     <string name="settings_stremio_title">Conta do Stremio</string>
-    <string name="settings_stremio_subtitle">Traz seus addons e mantém “Continuar assistindo” e “Minha lista” iguais no Stremio, no Harbor para computador e aqui.</string>
+    <string name="settings_stremio_subtitle">Traz seus addons e mantém “Continuar assistindo” e “Minha lista” iguais no Stremio e aqui.</string>
     <string name="settings_sync">Sincronizar</string>
     <string name="settings_syncing">Sincronizando…</string>
     <string name="settings_sync_failed">Não foi possível sincronizar</string>
@@ -78,7 +78,7 @@
     <string name="settings_signing_in">Entrando…</string>
     <string name="settings_signed_in">Conta conectada</string>
     <string name="settings_sign_in_failed">Não foi possível entrar</string>
-    <string name="settings_password_note">A senha só é usada para iniciar a sessão; o Harbor guarda a chave da sessão, não a senha.</string>
+    <string name="settings_password_note">A senha só é usada para iniciar a sessão; o Pierr guarda a chave da sessão, não a senha.</string>
 
     <string name="settings_addons_title">Addons de fontes</string>
     <string name="settings_addons_subtitle">Todos são consultados ao mesmo tempo; cada um aparece assim que responde.</string>
@@ -116,7 +116,7 @@
     <string name="settings_alerts_title">Notificações</string>
     <string name="settings_alerts_subtitle">Quando sai um episódio novo de uma série da sua lista ou que você está assistindo. Também aparecem em Continuar.</string>
     <string name="settings_alerts_toggle">Avisar sobre novos episódios</string>
-    <string name="settings_alerts_blocked">O Android está bloqueando as notificações do Harbor.</string>
+    <string name="settings_alerts_blocked">O Android está bloqueando as notificações do Pierr.</string>
     <string name="settings_alerts_allow">Permitir notificações</string>
 
     <string name="settings_metadata_title">Detalhes e imagens</string>
@@ -134,7 +134,7 @@
     <string name="settings_checking">Verificando…</string>
     <string name="settings_up_to_date">Você tem a versão mais recente</string>
     <string name="settings_check_failed">Não foi possível acessar o GitHub</string>
-    <string name="settings_version_footer">Harbor para Android %1$s</string>
+    <string name="settings_version_footer">Pierr para Android %1$s</string>
 
     <string name="settings_subtitle_style">Estilo da legenda</string>
     <string name="settings_subtitle_color">Cor</string>
@@ -175,13 +175,13 @@
     <string name="settings_backup_import">Importar</string>
     <string name="settings_backup_saved">Backup salvo</string>
     <string name="settings_backup_write_failed">Não foi possível salvar o arquivo</string>
-    <string name="settings_backup_failed">Esse arquivo não é um backup do Harbor</string>
+    <string name="settings_backup_failed">Esse arquivo não é um backup do Pierr</string>
     <string name="settings_backup_restored">Restaurado: %1$d com progresso, %2$d adicionados à Minha lista</string>
 
     <string name="stats_title">Suas estatísticas</string>
     <string name="stats_this_year">%1$d</string>
     <string name="stats_all_time">Desde sempre</string>
-    <string name="stats_time">assistindo no Harbor</string>
+    <string name="stats_time">assistindo no Pierr</string>
     <string name="stats_busiest_day">Dia em que você mais assiste: %1$s.</string>
     <string name="stats_by_month">Por mês</string>
     <string name="stats_top">Mais assistidos</string>
@@ -204,4 +204,6 @@
         <item quantity="other">séries</item>
     </plurals>
     <string name="settings_lang_portuguese">Português</string>
+    <!-- "Open with" or "Share" gave something the app cannot play. -->
+    <string name="app_cant_open">Isso não pode ser aberto</string>
 </resources>

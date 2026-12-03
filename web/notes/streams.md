@@ -60,7 +60,7 @@ another one.
 
 ## The torrent engine
 
-- librqbit, the Rust engine Harbor desktop uses, compiled for arm64-v8a and x86_64 and started through a thin JNI
+- librqbit, a Rust torrent engine, compiled for arm64-v8a and x86_64 and started through a thin JNI
   layer. It serves the chosen file over HTTP on 127.0.0.1, and the player streams from there while it downloads;
   librqbit fetches first the pieces the player is asking for.
 - Results without trackers get a list of public trackers added, as Stremio does.

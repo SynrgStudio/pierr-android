@@ -39,7 +39,7 @@ language. The list refreshes when the tab is opened and it's more than 3 hours o
 
 ## Launcher shortcuts
 
-Long-pressing the Harbor icon lists up to `launcher_shortcuts` titles from Continue watching; each one resumes
+Long-pressing the Pierr icon lists up to `launcher_shortcuts` titles from Continue watching; each one resumes
 playback directly. They update by themselves when what is in progress changes.
 
 ## Home screen widget

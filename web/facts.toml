@@ -1,21 +1,20 @@
-# Harbor for Android's corpus: what is true about it and can be published. The format is synrgs-web's CORPUS.md.
+# Pierr for Android's corpus: what is true about it and can be published. The format is synrgs-web's CORPUS.md.
 # Numbers come from the released source, the published release, or real runs on a phone; each says which.
 # How the phone numbers were taken is in notes/performance.md.
 
 [project]
-name = "Harbor for Android"
-short_name = "Harbor"
+name = "Pierr for Android"
+short_name = "Pierr"
 version = "0.8.0"
 released = 2026-11-27
 license = "GPL-3.0-or-later"
 platforms = ["Android 10 or later"]
 abis = ["arm64-v8a (phones)", "x86_64 (emulators and Chromebooks)"]
 language = "Kotlin + Jetpack Compose; the torrent engine is Rust (librqbit) behind a thin JNI layer"
-repo = "https://github.com/SynrgStudio/harbor-android"
-download = "https://github.com/SynrgStudio/harbor-android/releases/latest"
-releases = "https://github.com/SynrgStudio/harbor-android/releases"
-site = "https://harbor.synrgs.tech"
-inspired_by = "https://github.com/HarborCommunity/Harbor"
+repo = "https://github.com/SynrgStudio/pierr-android"
+download = "https://github.com/SynrgStudio/pierr-android/releases/latest"
+releases = "https://github.com/SynrgStudio/pierr-android/releases"
+site = "https://pierr.synrgs.tech"
 status = "in active development; signed APKs on GitHub Releases, not on any app store"
 signing_cert_sha256 = "E2:FA:56:B9:3D:A9:A7:ED:2D:09:D3:23:58:A6:18:16:2F:97:55:99:18:E3:C6:F5:24:00:72:B4:AF:54:B0:B8"
 
@@ -346,7 +345,7 @@ date = 2026-11-25
 # Screenshots of 0.7.0 on the project's Android 15 emulator (1080 x 2400, 420 dpi), 2026-11-26, status bar in demo
 # mode. No Stremio account is signed in. The player and stream pictures use Tears of Steel, the Blender
 # Foundation's open movie (CC BY 3.0, (c) Blender Foundation | mango.blender.org), served by a small local addon
-# named "Open Movies" made only for these pictures; it is not part of Harbor. Posters and artwork come from TMDB.
+# named "Open Movies" made only for these pictures; it is not part of Pierr. Posters and artwork come from TMDB.
 
 [media.icon]
 file = "icon.svg"

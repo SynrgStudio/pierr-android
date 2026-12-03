@@ -10,7 +10,7 @@ Pictures: `stats.jpg`, `settings-backup.jpg`.
 
 From My list (the chart button): this year or all time.
 
-- **Time watched in Harbor,** counted while the player actually plays (from version 0.8.0 on).
+- **Time watched in Pierr,** counted while the player actually plays (from version 0.8.0 on).
 - **Movies, episodes and series finished,** from progress, which also includes what was watched in Stremio when the
   account is linked.
 - **By month:** a bar per month of the year.

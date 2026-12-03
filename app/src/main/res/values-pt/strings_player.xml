@@ -104,4 +104,5 @@
     <string name="cast_back_to_phone">Assistir no celular</string>
     <string name="cast_stop">Parar</string>
     <string name="cast_channel">Reproduzindo na TV</string>
+    <string name="subs_from_file">Carregar um arquivo de legenda</string>
 </resources>

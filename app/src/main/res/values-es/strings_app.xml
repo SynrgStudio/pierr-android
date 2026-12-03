@@ -11,7 +11,7 @@
     <string name="app_shortcut_long">Seguir: %1$s</string>
 
     <string name="home_connect_title">Conectá tu cuenta de Stremio</string>
-    <string name="home_connect_body">Trae tus addons, lo que estás viendo y tu lista, igual que en Stremio y en Harbor de la PC.</string>
+    <string name="home_connect_body">Trae tus addons, lo que estás viendo y tu lista, igual que en Stremio.</string>
     <string name="home_connect_action">Conectar</string>
     <string name="home_continue_watching">Seguir viendo</string>
     <string name="home_load_failed">No se pudo cargar</string>
@@ -39,11 +39,11 @@
 
     <string name="update_available">Hay una versión nueva: %1$s</string>
     <string name="update_action">Actualizar</string>
-    <string name="update_downloading">Descargando Harbor %1$s…</string>
+    <string name="update_downloading">Descargando Pierr %1$s…</string>
     <string name="update_permission_title">Falta un permiso para instalarla</string>
-    <string name="update_permission_body">Android pide habilitar \"Instalar apps desconocidas\" para Harbor. Activalo y volvé: la instalación sigue sola.</string>
+    <string name="update_permission_body">Android pide habilitar \"Instalar apps desconocidas\" para Pierr. Activalo y volvé: la instalación sigue sola.</string>
     <string name="update_open_android_settings">Abrir ajustes de Android</string>
-    <string name="update_installing">Instalando Harbor %1$s…</string>
+    <string name="update_installing">Instalando Pierr %1$s…</string>
     <string name="update_installing_body">Confirmá en el aviso de Android. La app se cierra al terminar; volvé a abrirla.</string>
     <string name="update_failed">No se pudo actualizar</string>
     <string name="update_error_github">GitHub respondió %1$d</string>
@@ -56,7 +56,7 @@
 
     <string name="settings_title">Ajustes</string>
     <string name="settings_stremio_title">Cuenta de Stremio</string>
-    <string name="settings_stremio_subtitle">Trae tus addons y mantiene “Seguir viendo” y “Mi lista” iguales en Stremio, Harbor de escritorio y acá.</string>
+    <string name="settings_stremio_subtitle">Trae tus addons y mantiene “Seguir viendo” y “Mi lista” iguales en Stremio y acá.</string>
     <string name="settings_sync">Sincronizar</string>
     <string name="settings_syncing">Sincronizando…</string>
     <string name="settings_sync_failed">No se pudo sincronizar</string>
@@ -114,7 +114,7 @@
     <string name="settings_alerts_title">Avisos</string>
     <string name="settings_alerts_subtitle">Cuando sale un episodio de una serie de tu lista o que estás viendo. También aparecen en Continuar.</string>
     <string name="settings_alerts_toggle">Avisarme de episodios nuevos</string>
-    <string name="settings_alerts_blocked">Android tiene bloqueados los avisos de Harbor.</string>
+    <string name="settings_alerts_blocked">Android tiene bloqueados los avisos de Pierr.</string>
     <string name="settings_alerts_allow">Permitir avisos</string>
 
     <string name="settings_metadata_title">Fichas y portadas</string>
@@ -132,7 +132,7 @@
     <string name="settings_checking">Buscando…</string>
     <string name="settings_up_to_date">Ya tenés la última versión</string>
     <string name="settings_check_failed">No se pudo consultar GitHub</string>
-    <string name="settings_version_footer">Harbor para Android %1$s</string>
+    <string name="settings_version_footer">Pierr para Android %1$s</string>
 
     <string name="settings_subtitle_style">Estilo de subtítulos</string>
     <string name="settings_subtitle_color">Color</string>
@@ -173,13 +173,13 @@
     <string name="settings_backup_import">Importar</string>
     <string name="settings_backup_saved">Copia guardada</string>
     <string name="settings_backup_write_failed">No se pudo guardar el archivo</string>
-    <string name="settings_backup_failed">Ese archivo no es una copia de Harbor</string>
+    <string name="settings_backup_failed">Ese archivo no es una copia de Pierr</string>
     <string name="settings_backup_restored">Restaurado: %1$d con progreso, %2$d sumados a Mi lista</string>
 
     <string name="stats_title">Tus estadísticas</string>
     <string name="stats_this_year">%1$d</string>
     <string name="stats_all_time">Desde siempre</string>
-    <string name="stats_time">vistas en Harbor</string>
+    <string name="stats_time">vistas en Pierr</string>
     <string name="stats_busiest_day">El día que más mirás: %1$s.</string>
     <string name="stats_by_month">Por mes</string>
     <string name="stats_top">Lo más visto</string>
@@ -199,4 +199,6 @@
         <item quantity="other">series</item>
     </plurals>
     <string name="settings_lang_portuguese">Portugués</string>
+    <!-- "Open with" or "Share" gave something the app cannot play. -->
+    <string name="app_cant_open">Esto no se puede abrir</string>
 </resources>

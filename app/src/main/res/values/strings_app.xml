@@ -14,7 +14,7 @@
 
     <!-- Home -->
     <string name="home_connect_title">Sign in to your Stremio account</string>
-    <string name="home_connect_body">Brings over your addons, what you\'re watching and your list, just like in Stremio and Harbor on your computer.</string>
+    <string name="home_connect_body">Brings over your addons, what you\'re watching and your list, just like in Stremio.</string>
     <string name="home_connect_action">Sign in</string>
     <string name="home_continue_watching">Continue watching</string>
     <string name="home_load_failed">Couldn\'t load</string>
@@ -46,11 +46,11 @@
     <!-- Updates -->
     <string name="update_available">A new version is available: %1$s</string>
     <string name="update_action">Update</string>
-    <string name="update_downloading">Downloading Harbor %1$s…</string>
+    <string name="update_downloading">Downloading Pierr %1$s…</string>
     <string name="update_permission_title">A permission is needed to install it</string>
-    <string name="update_permission_body">Android needs \"Install unknown apps\" turned on for Harbor. Turn it on and come back: the install continues on its own.</string>
+    <string name="update_permission_body">Android needs \"Install unknown apps\" turned on for Pierr. Turn it on and come back: the install continues on its own.</string>
     <string name="update_open_android_settings">Open Android settings</string>
-    <string name="update_installing">Installing Harbor %1$s…</string>
+    <string name="update_installing">Installing Pierr %1$s…</string>
     <string name="update_installing_body">Confirm in Android\'s prompt. The app closes when it\'s done; open it again.</string>
     <string name="update_failed">Couldn\'t update</string>
     <string name="update_error_github">GitHub returned %1$d</string>
@@ -64,7 +64,7 @@
     <!-- Settings -->
     <string name="settings_title">Settings</string>
     <string name="settings_stremio_title">Stremio account</string>
-    <string name="settings_stremio_subtitle">Brings your addons and keeps “Continue watching” and “My list” the same in Stremio, Harbor for desktop and here.</string>
+    <string name="settings_stremio_subtitle">Brings your addons and keeps “Continue watching” and “My list” the same in Stremio and here.</string>
     <string name="settings_sync">Sync</string>
     <string name="settings_syncing">Syncing…</string>
     <string name="settings_sync_failed">Couldn\'t sync</string>
@@ -84,7 +84,7 @@
     <string name="settings_signing_in">Signing in…</string>
     <string name="settings_signed_in">Account connected</string>
     <string name="settings_sign_in_failed">Couldn\'t sign in</string>
-    <string name="settings_password_note">The password is only used to start the session; Harbor keeps the session key, not the password.</string>
+    <string name="settings_password_note">The password is only used to start the session; Pierr keeps the session key, not the password.</string>
 
     <string name="settings_addons_title">Stream addons</string>
     <string name="settings_addons_subtitle">They\'re all asked at once; each one shows up as soon as it answers.</string>
@@ -124,7 +124,7 @@
     <string name="settings_alerts_title">Notifications</string>
     <string name="settings_alerts_subtitle">When a new episode comes out for a show on your list or one you\'re watching. They also show up in Continue.</string>
     <string name="settings_alerts_toggle">Notify me about new episodes</string>
-    <string name="settings_alerts_blocked">Android is blocking Harbor\'s notifications.</string>
+    <string name="settings_alerts_blocked">Android is blocking Pierr\'s notifications.</string>
     <string name="settings_alerts_allow">Allow notifications</string>
 
     <string name="settings_metadata_title">Details and artwork</string>
@@ -142,7 +142,7 @@
     <string name="settings_checking">Checking…</string>
     <string name="settings_up_to_date">You have the latest version</string>
     <string name="settings_check_failed">Couldn\'t reach GitHub</string>
-    <string name="settings_version_footer">Harbor for Android %1$s</string>
+    <string name="settings_version_footer">Pierr for Android %1$s</string>
 
     <!-- Subtitle style (Settings â†’ Playback) -->
     <string name="settings_subtitle_style">Subtitle style</string>
@@ -188,7 +188,7 @@
     <string name="settings_backup_import">Import</string>
     <string name="settings_backup_saved">Backup saved</string>
     <string name="settings_backup_write_failed">Couldn\'t save the file</string>
-    <string name="settings_backup_failed">That file isn\'t a Harbor backup</string>
+    <string name="settings_backup_failed">That file isn\'t a Pierr backup</string>
     <!-- Progress entries brought in, then titles added to My list. -->
     <string name="settings_backup_restored">Restored: %1$d with progress, %2$d added to My list</string>
 
@@ -197,7 +197,7 @@
     <!-- The argument is the year, e.g. "2026". -->
     <string name="stats_this_year">%1$d</string>
     <string name="stats_all_time">All time</string>
-    <string name="stats_time">watched in Harbor</string>
+    <string name="stats_time">watched in Pierr</string>
     <!-- The argument is a weekday, e.g. "Friday". -->
     <string name="stats_busiest_day">You watch the most on %1$s.</string>
     <string name="stats_by_month">By month</string>
@@ -219,4 +219,6 @@
         <item quantity="other">series</item>
     </plurals>
     <string name="settings_lang_portuguese">Portuguese</string>
+    <!-- "Open with" or "Share" gave something the app cannot play. -->
+    <string name="app_cant_open">This can\'t be opened</string>
 </resources>

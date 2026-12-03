@@ -76,7 +76,7 @@
     <!-- Continue watching -->
     <string name="continue_title">Continue watching</string>
     <string name="continue_empty_title">Nothing in progress</string>
-    <string name="continue_empty_text">What you start watching shows up here, including what you watch in Stremio or in Harbor on your PC. New episodes of your shows too.</string>
+    <string name="continue_empty_text">What you start watching shows up here, including what you watch in Stremio. New episodes of your shows too.</string>
     <string name="continue_nothing_now">Nothing in progress right now.</string>
     <string name="continue_coming_soon">Coming soon</string>
     <string name="continue_new_badge">NEW</string>

@@ -1,4 +1,13 @@
-# Changes to Harbor for Android's corpus
+# Changes to Pierr for Android's corpus
+
+## Unreleased (for 0.9.0)
+
+- The app is now called Pierr (it was Harbor until 0.8.0):
+  - `facts.toml`: `name`, `short_name`, and the repo, download and releases links (the repo is now
+    `SynrgStudio/pierr-android`); `inspired_by` is gone; `site` is now `https://pierr.synrgs.tech`.
+  - Every note says Pierr. `overview.md`, `decisions.md`, `streams.md` and `stremio.md` no longer mention the
+    Harbor desktop app.
+  - `rules.md`: rule 3 is only about Stremio now; rule 4 says the page uses only the name Pierr.
 
 ## 2026-11-27
 

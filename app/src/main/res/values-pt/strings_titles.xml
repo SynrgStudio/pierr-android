@@ -69,7 +69,7 @@
 
     <string name="continue_title">Continuar assistindo</string>
     <string name="continue_empty_title">Nada em andamento</string>
-    <string name="continue_empty_text">O que você começar a assistir aparece aqui, inclusive o que assistir no Stremio ou no Harbor do computador. Os novos episódios das suas séries também.</string>
+    <string name="continue_empty_text">O que você começar a assistir aparece aqui, inclusive o que assistir no Stremio. Os novos episódios das suas séries também.</string>
     <string name="continue_nothing_now">Nada em andamento agora.</string>
     <string name="continue_coming_soon">Em breve</string>
     <string name="continue_new_badge">NOVO</string>

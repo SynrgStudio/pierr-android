@@ -106,4 +106,5 @@
     <string name="cast_back_to_phone">Seguir en el celular</string>
     <string name="cast_stop">Detener</string>
     <string name="cast_channel">Reproducción en la tele</string>
+    <string name="subs_from_file">Cargar un archivo de subtítulos</string>
 </resources>
