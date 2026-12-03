@@ -209,4 +209,12 @@
     <string name="settings_lang_portuguese">Português</string>
     <!-- "Open with" or "Share" gave something the app cannot play. -->
     <string name="app_cant_open">Isso não pode ser aberto</string>
+    <string name="home_handoff_title">Continue de onde parou</string>
+    <string name="home_handoff_body">%1$s, em outro dispositivo.</string>
+    <string name="home_handoff_action">Continuar assistindo</string>
+    <string name="handoff_channel">Continuar aqui</string>
+    <string name="handoff_channel_description">Quando você para algo em outro dispositivo com a mesma conta do Stremio</string>
+    <string name="handoff_notification_title">Continuar assistindo aqui?</string>
+    <string name="settings_handoff_toggle">Avisar quando eu puder continuar aqui</string>
+    <string name="settings_handoff_note">Quando você para algo em outro dispositivo com a mesma conta do Stremio (Pierr no computador, Stremio). Verificado a cada 15 minutos no Wi-Fi.</string>
 </resources>

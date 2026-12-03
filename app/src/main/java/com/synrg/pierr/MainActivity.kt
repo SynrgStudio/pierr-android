@@ -17,6 +17,7 @@ import androidx.lifecycle.lifecycleScope
 import com.synrg.pierr.core.AppLink
 import com.synrg.pierr.data.MediaType
 import com.synrg.pierr.data.SavedStream
+import com.synrg.pierr.handoff.HandoffCheckJob
 import com.synrg.pierr.player.OpenTarget
 import com.synrg.pierr.player.PlaybackRequest
 import com.synrg.pierr.player.PlayerActivity
@@ -68,6 +69,7 @@ class MainActivity : ComponentActivity() {
         val settings = graph.settings.current
         if (settings.episodeAlerts) graph.episodes.seed()
         EpisodeCheckJob.schedule(this, settings.episodeAlerts)
+        HandoffCheckJob.schedule(this, settings.handoffAlerts && settings.stremioAuthKey != null)
         // Asked once, and only when there is something to be told about.
         if (Build.VERSION.SDK_INT >= 33 && settings.episodeAlerts && !settings.notificationPromptShown && !EpisodeAlerts.permitted(this)) {
             lifecycleScope.launch {

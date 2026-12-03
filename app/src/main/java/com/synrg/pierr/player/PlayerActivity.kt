@@ -10,6 +10,7 @@ import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.SystemClock
+import android.widget.Toast
 import android.util.Rational
 import android.view.WindowManager
 import androidx.activity.ComponentActivity
@@ -786,7 +787,21 @@ class PlayerActivity : ComponentActivity() {
         }
     }
 
-    fun saveProgress(ended: Boolean = false, flush: Boolean = true) {
+    /** "Keep watching on another device" makes sense for titles the Stremio account can hold. */
+    val canHandOff: Boolean
+        get() = graph.settings.current.stremioAuthKey != null && _status.value.request?.let { !it.isLoose && it.imdbId != null } == true
+
+    /**
+     * "Keep watching on another device": pause and send the position to the Stremio account now,
+     * where Pierr on the other device (or Stremio) picks it up and offers it.
+     */
+    fun handOff() {
+        player.pause()
+        saveProgress(handOff = true)
+        Toast.makeText(this, R.string.player_handoff_sent, Toast.LENGTH_LONG).show()
+    }
+
+    fun saveProgress(ended: Boolean = false, flush: Boolean = true, handOff: Boolean = false) {
         if (!::player.isInitialized) return
         val request = _status.value.request ?: return
         if (request.isLoose) return
@@ -820,7 +835,7 @@ class PlayerActivity : ComponentActivity() {
         }
         if (flush) {
             graph.progress.flush()
-            graph.sync.progressChanged(entry) // pauses, exits and endings reach the Stremio account
+            graph.sync.progressChanged(entry, immediate = handOff) // pauses, exits and endings reach the Stremio account
         }
     }
 

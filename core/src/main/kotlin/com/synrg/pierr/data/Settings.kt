@@ -48,6 +48,12 @@ data class Settings(
     val addonsSeeded: Boolean = false,
     /** "Not now" on the Home card that offers to link the Stremio account. */
     val stremioPromptDismissed: Boolean = false,
+    /** Notify when something was left part-way on another device signed in to the same account. */
+    val handoffAlerts: Boolean = true,
+    /** The newest library change the background check has seen (Stremio's datastoreMeta), epoch ms. */
+    val libraryChangeSeen: Long = 0,
+    /** The handoff already notified ("<key>@<updatedAt>"), so each one is announced once. */
+    val handoffNotified: String? = null,
     /** The Home card about Pierr for Windows was opened or dismissed: it doesn't come back. */
     val windowsPromptDone: Boolean = false,
     /** Look for new versions on GitHub when the app opens. */

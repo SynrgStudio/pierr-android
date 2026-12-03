@@ -387,6 +387,7 @@ fun PlayerScreen(player: ExoPlayer, controller: PlayerActivity) {
                     interaction++
                 },
                 onPip = { controller.enterPip() },
+                onHandOff = if (controller.canHandOff) ({ controller.handOff() }) else null,
                 onNext = { controller.playNext() },
                 skipIntroLabel = skipIntroLabel.takeIf { skipIntro },
                 onSkipIntro = { controller.skipIntro(); interaction++ },
@@ -682,6 +683,7 @@ private fun Controls(
     onLock: () -> Unit,
     onResize: () -> Unit,
     onPip: () -> Unit,
+    onHandOff: (() -> Unit)?,
     onNext: () -> Unit,
     skipIntroLabel: String?,
     onSkipIntro: () -> Unit,
@@ -720,6 +722,7 @@ private fun Controls(
                 Text(it, style = MaterialTheme.typography.labelSmall, color = PierrColors.Accent, modifier = Modifier.padding(end = 12.dp))
             }
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+                onHandOff?.let { RoundIconButton(HIcons.Devices, stringResource(R.string.player_handoff), it) }
                 RoundIconButton(HIcons.Cast, stringResource(R.string.cast_title), onCast)
                 RoundIconButton(HIcons.Lock, stringResource(R.string.player_lock_screen), onLock)
                 RoundIconButton(HIcons.Bedtime, stringResource(R.string.sleep_timer), onSleep, tint = if (status.sleep != null) PierrColors.Accent else Color.White)

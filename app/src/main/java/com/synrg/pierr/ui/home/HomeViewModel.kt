@@ -62,6 +62,11 @@ class HomeViewModel(private val graph: AppGraph) : ViewModel() {
 
     fun dismissStremioOffer() = graph.settings.update { it.copy(stremioPromptDismissed = true) }
 
+    /** Something left part-way on another device (Pierr on the computer, Stremio): offered first. */
+    val handoff: StateFlow<ProgressEntry?> = graph.progress.handoffs.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    fun dismissHandoff(entry: ProgressEntry) = graph.progress.dismissHandoff(entry.key)
+
     /** The update card, unless this version's offer was dismissed. */
     val update: StateFlow<UpdateState> = combine(graph.updater.state, graph.settings.state) { state, settings ->
         if (state is UpdateState.Available && state.release.version == settings.dismissedUpdate) UpdateState.Idle else state

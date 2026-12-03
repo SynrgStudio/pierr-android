@@ -52,6 +52,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
@@ -75,6 +76,7 @@ import com.synrg.pierr.ui.components.PrimaryButton
 import com.synrg.pierr.ui.components.SectionTitle
 import com.synrg.pierr.ui.theme.HIcons
 import com.synrg.pierr.ui.theme.PierrColors
+import com.synrg.pierr.handoff.Handoff
 import com.synrg.pierr.update.UpdateCard
 import com.synrg.pierr.update.UpdateState
 import kotlinx.coroutines.delay
@@ -96,6 +98,27 @@ private fun ConnectStremioCard(onConnect: () -> Unit, onDismiss: () -> Unit) {
         )
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             PrimaryButton(stringResource(R.string.home_connect_action), null, onClick = onConnect, modifier = Modifier.weight(1f))
+            GlassButton(stringResource(R.string.common_not_now), null, onClick = onDismiss)
+        }
+    }
+}
+
+@Composable
+private fun HandoffCard(entry: ProgressEntry, onResume: () -> Unit, onDismiss: () -> Unit) {
+    val shape = RoundedCornerShape(18.dp)
+    Column(
+        Modifier.padding(start = 16.dp, end = 16.dp, top = 18.dp).fillMaxWidth().clip(shape)
+            .background(PierrColors.Surface).border(1.dp, PierrColors.Outline, shape).padding(16.dp),
+    ) {
+        Text(stringResource(R.string.home_handoff_title), style = MaterialTheme.typography.titleMedium)
+        Text(
+            stringResource(R.string.home_handoff_body, Handoff.label(entry)),
+            style = MaterialTheme.typography.bodySmall,
+            color = PierrColors.TextDim,
+            modifier = Modifier.padding(top = 4.dp, bottom = 14.dp),
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            PrimaryButton(stringResource(R.string.home_handoff_action), HIcons.Play, onClick = onResume, modifier = Modifier.weight(1f))
             GlassButton(stringResource(R.string.common_not_now), null, onClick = onDismiss)
         }
     }
@@ -147,6 +170,7 @@ fun HomeScreen(
     val continueWatching by vm.continueWatching.collectAsStateWithLifecycle()
     val offerStremio by vm.offerStremio.collectAsStateWithLifecycle()
     val offerWindows by vm.offerWindows.collectAsStateWithLifecycle()
+    val handoff by vm.handoff.collectAsStateWithLifecycle()
     val update by vm.update.collectAsStateWithLifecycle()
     val listState = rememberLazyListState()
 
@@ -162,6 +186,16 @@ fun HomeScreen(
             if (update !is UpdateState.Idle) {
                 item(key = "update", contentType = "update") {
                     UpdateCard(update, Modifier.padding(start = 16.dp, end = 16.dp, top = 18.dp))
+                }
+            }
+            handoff?.let { entry ->
+                item(key = "handoff", contentType = "handoff") {
+                    val context = LocalContext.current
+                    HandoffCard(
+                        entry,
+                        onResume = { Handoff.cancel(context); onResume(entry) },
+                        onDismiss = { Handoff.cancel(context); vm.dismissHandoff(entry) },
+                    )
                 }
             }
             if (offerStremio) {

@@ -46,6 +46,11 @@ data class ProgressEntry(
     val durationMs: Long = 0,
     val updatedAt: Long = 0,
     val lastStream: SavedStream? = null,
+    /**
+     * The position came from the Stremio account, newer than anything played here: it was left on
+     * another device (the computer, another phone, Stremio). Playing it here clears it.
+     */
+    val elsewhere: Boolean = false,
 ) {
     val fraction: Float get() = if (durationMs > 0) (positionMs.toFloat() / durationMs).coerceIn(0f, 1f) else 0f
     val finished: Boolean get() = durationMs > 0 && fraction >= FINISHED
@@ -108,6 +113,9 @@ data class ProgressData(
     val tracks: Map<String, TrackPref> = emptyMap(),
 )
 
+/** How long something left on another device is offered here. */
+const val HANDOFF_WINDOW_MS = 24 * 3600_000L
+
 class ProgressRepository(private val store: JsonStore<ProgressData>) {
 
     /** One entry per title: the most recent unfinished thing, newest first. */
@@ -133,6 +141,19 @@ class ProgressRepository(private val store: JsonStore<ProgressData>) {
     val all: Collection<ProgressEntry> get() = store.value.entries.values
 
     fun save(entry: ProgressEntry) = store.update { it.copy(entries = it.entries + (entry.key to entry)) }
+
+    /** The newest title left part-way on another device in the last [HANDOFF_WINDOW_MS], if any. */
+    fun handoff(now: Long = System.currentTimeMillis()): ProgressEntry? = store.value.entries.values
+        .filter { it.elsewhere && it.positionMs > 0 && !it.finished && now - it.updatedAt < HANDOFF_WINDOW_MS }
+        .maxByOrNull { it.updatedAt }
+
+    val handoffs: Flow<ProgressEntry?> = store.state.map { handoff() }.distinctUntilChanged()
+
+    /** "Not now" on the handoff card: the title stays in Continue watching. */
+    fun dismissHandoff(key: String) = store.update { data ->
+        val entry = data.entries[key] ?: return@update data
+        data.copy(entries = data.entries + (key to entry.copy(elsewhere = false)))
+    }
 
     /**
      * Takes a title out of "Continue watching" without forgetting what was watched: unfinished entries go

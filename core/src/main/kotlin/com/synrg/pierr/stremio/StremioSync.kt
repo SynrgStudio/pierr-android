@@ -172,18 +172,36 @@ class StremioSync(
                 positionMs = r.timeOffset,
                 durationMs = r.duration,
                 updatedAt = r.watchedAt,
+                // Newer than anything played here: it was left on another device.
+                elsewhere = r.timeOffset > 0,
             ),
         )
         return true
     }
 
-    /** After the player saves (pause, exit, end): send it, collapsing bursts into one write. */
-    fun progressChanged(entry: ProgressEntry) {
+    /**
+     * For background checks: pulls only when the library changed since the last look, which
+     * datastoreMeta tells without sending the items. True if it pulled.
+     */
+    suspend fun pullIfChanged(): Boolean {
+        if (!signedIn) return false
+        val newest = runCatching { account.libraryNewestChange() }.getOrNull()
+        if (newest != null && newest <= settings.current.libraryChangeSeen) return false
+        pull()
+        if (newest != null) settings.update { it.copy(libraryChangeSeen = newest) }
+        return true
+    }
+
+    /**
+     * After the player saves (pause, exit, end): send it, collapsing bursts into one write.
+     * [immediate] skips the wait: "keep watching on another device" wants it there now.
+     */
+    fun progressChanged(entry: ProgressEntry, immediate: Boolean = false) {
         if (!signedIn) return
         val imdb = entry.imdbId ?: return
         val key = "${entry.type.stremio}:$imdb"
         val job = scope.launch(start = CoroutineStart.LAZY) {
-            delay(1_500)
+            if (!immediate) delay(1_500)
             runCatching { pushProgress(entry, imdb) }
             coroutineContext[Job]?.let { pendingProgress.remove(key, it) }
         }
@@ -316,7 +334,9 @@ class StremioSync(
         val now = iso(System.currentTimeMillis())
         val newState = JsonObject(
             state + mapOf(
-                "lastWatched" to JsonPrimitive(now),
+                // When it was watched here, not when it was sent: the next pull must see it as ours,
+                // not as something newer left on another device (ProgressEntry.elsewhere).
+                "lastWatched" to JsonPrimitive(iso(entry.updatedAt)),
                 // Finished: back to 0, which is also how Stremio takes it out of "continue watching".
                 "timeOffset" to JsonPrimitive(if (entry.finished) 0 else entry.positionMs),
                 "duration" to JsonPrimitive(entry.durationMs),

@@ -132,6 +132,11 @@
             android:value="com.synrg.pierr.cast.CastOptionsProvider" />
 
         <service
+            android:name=".handoff.HandoffCheckJob"
+            android:exported="false"
+            android:permission="android.permission.BIND_JOB_SERVICE" />
+
+        <service
             android:name=".episodes.EpisodeCheckJob"
             android:exported="false"
             android:permission="android.permission.BIND_JOB_SERVICE" />

@@ -59,6 +59,7 @@ import com.synrg.pierr.R
 import com.synrg.pierr.core.Strings
 import com.synrg.pierr.episodes.EpisodeAlerts
 import com.synrg.pierr.episodes.EpisodeCheckJob
+import com.synrg.pierr.handoff.HandoffCheckJob
 import com.synrg.pierr.data.AddonEntry
 import com.synrg.pierr.data.Settings
 import com.synrg.pierr.player.StyledSubtitle
@@ -280,7 +281,15 @@ fun SettingsScreen(bottomPadding: Dp) {
                 EpisodeCheckJob.schedule(context, on)
                 if (on && !permitted) requestPermission()
             }
-            if (settings.episodeAlerts && !permitted) {
+            if (settings.stremioAuthKey != null) {
+                ToggleRow(stringResource(R.string.settings_handoff_toggle), settings.handoffAlerts) { on ->
+                    graph.settings.update { it.copy(handoffAlerts = on) }
+                    HandoffCheckJob.schedule(context, on)
+                    if (on && !permitted) requestPermission()
+                }
+                Text(stringResource(R.string.settings_handoff_note), style = MaterialTheme.typography.bodySmall, color = PierrColors.TextDim)
+            }
+            if ((settings.episodeAlerts || (settings.handoffAlerts && settings.stremioAuthKey != null)) && !permitted) {
                 Spacer(Modifier.height(8.dp))
                 Text(stringResource(R.string.settings_alerts_blocked), style = MaterialTheme.typography.bodySmall, color = PierrColors.Warn)
                 Spacer(Modifier.height(8.dp))

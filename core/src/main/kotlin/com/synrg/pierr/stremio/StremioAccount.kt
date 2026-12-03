@@ -11,6 +11,8 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.longOrNull
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonArray
@@ -65,6 +67,24 @@ class StremioAccount(
             },
         )
         return (result as? JsonArray).orEmpty().mapNotNull { it as? JsonObject }
+    }
+
+    /**
+     * The time of the newest change in the library, from datastoreMeta (each item's id and
+     * modification time, without the items): a cheap way to tell whether a full pull is needed.
+     */
+    suspend fun libraryNewestChange(): Long? {
+        val result = callRaw(
+            "datastoreMeta",
+            buildJsonObject {
+                put("authKey", requireAuth())
+                put("collection", "libraryItem")
+            },
+        )
+        return (result as? JsonArray).orEmpty().mapNotNull { row ->
+            val time = ((row as? JsonArray)?.getOrNull(1) as? JsonPrimitive) ?: return@mapNotNull null
+            time.longOrNull ?: time.contentOrNull?.let { runCatching { java.time.Instant.parse(it).toEpochMilli() }.getOrNull() }
+        }.maxOrNull()
     }
 
     /** Writes whole library items (the server replaces each one by its _id). */
