@@ -90,6 +90,9 @@ private const val WARM_MS = 60_000L
 /** At most this many warm at once: each one takes bandwidth from the others. */
 private const val MAX_WARM = 2
 
+/** How long a fresh engine gets to find its first DHT nodes before torrents are added. */
+private const val DHT_WAIT_MS = 8_000L
+
 private val VIDEO_EXT =setOf("mkv", "mp4", "avi", "m4v", "webm", "mov", "ts", "m2ts", "wmv", "flv", "mpg", "mpeg")
 
 /**
@@ -134,7 +137,23 @@ class TorrentEngine(
             port = p
         }
         watchNetwork()
+        waitForDht()
         port
+    }
+
+    /**
+     * Ready to play means connected, not just answering: a magnet added before the DHT has any
+     * nodes can wait for peers that never come (a play right after the app opens, like a handoff).
+     */
+    private suspend fun waitForDht() {
+        val until = System.currentTimeMillis() + DHT_WAIT_MS
+        while (System.currentTimeMillis() < until) {
+            val nodes = runCatching {
+                call(Request.Builder().url("$base/dht/stats").build())["routing_table_size"]?.jsonPrimitive?.intOrNull
+            }.getOrNull() ?: 0
+            if (nodes > 0) return
+            delay(250)
+        }
     }
 
     /**

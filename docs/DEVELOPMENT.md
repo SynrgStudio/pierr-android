@@ -11,6 +11,7 @@ Gradle modules:
 
 ## Torrents, search and the emulator
 
+- The engine counts as started once its DHT has nodes (`TorrentEngine.waitForDht`, up to 8 s): a magnet added the moment it comes up can hang without peers (seen on the Windows app with a handoff right after opening).
 - Starting a torrent: about 3 s for the metadata from a magnet, then 2–8 s for the first piece (measured on a big public swarm). `TorrentEngine` keeps each torrent file it fetched (`<state>/metadata`, 60 days), so reopening one (resume, next episode) skips the metadata. `warmUp` starts a likely pick early; it is paused after 60 s, or as soon as another one plays. rqbit already fetches pieces from the playback position first, so linear downloading wouldn't help.
 - Search without a TMDB key (`Metadata.searchAsYouType`): the TMDB addon takes 2–3 s and up to 1 MB per answer, so Stremio's Cinemeta answers first (well under a second, by IMDb id, and it matches titles in other languages), and the addon fills in TMDB ids and extra titles behind it. A result whose TMDB id isn't known yet has `id = 0`: resolve it (`Metadata.resolve`) before opening it.
 - The emulator running alongside Gradle can take several GB of temporary disk on C: (it came down to 0.3 GB free once). Stop it (`adb -s emulator-5590 emu kill`) and `.\gradlew.bat --stop` when done; the space comes back.
