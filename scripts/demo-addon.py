@@ -89,4 +89,5 @@ class Handler(BaseHTTPRequestHandler):
         sys.stderr.write("%s\n" % (fmt % args))
 
 
-ThreadingHTTPServer(("0.0.0.0", 7311), Handler).serve_forever()
+# Loopback only: the emulator reaches it as 10.0.2.2.
+ThreadingHTTPServer(("127.0.0.1", 7311), Handler).serve_forever()
