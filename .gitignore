@@ -9,3 +9,4 @@ build/
 captures/
 native/target/
 app/src/main/jniLibs/
+__pycache__/
