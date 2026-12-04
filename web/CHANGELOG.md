@@ -1,5 +1,15 @@
 # Changes to Pierr for Android's corpus
 
+## 2026-12-04 (0.12.0)
+
+- For Pierr for Android 0.12.0.
+- `facts.toml`: version and date, APK sizes (21.0 and 22.8 MB, unchanged when rounded); new behavior facts
+  `scrape_trackers`, `scrape_per_request`, `no_peers_s`, `tracker_list_days`.
+- `streams.md`: live seed counts ("20 → 0 seeds"), "Try another stream" after 20 s without a peer, and the public
+  trackers now fetched from ngosang/trackerslist; the automatic pick uses the live seed count.
+- `rules.md`: rule 7 says 0.12.0.
+- No pictures of the live counts or the "Try another stream" card yet.
+
 ## 2026-12-03 (0.11.0)
 
 - For Pierr for Android 0.11.0.
