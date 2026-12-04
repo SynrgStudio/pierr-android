@@ -60,6 +60,7 @@ import com.synrg.pierr.stremio.AddonStreams
 import com.synrg.pierr.stremio.Quality
 import com.synrg.pierr.stremio.StreamKind
 import com.synrg.pierr.stremio.StreamOption
+import com.synrg.pierr.torrent.Swarm
 import com.synrg.pierr.ui.components.Badge
 import com.synrg.pierr.ui.components.pressScale
 import com.synrg.pierr.ui.theme.HIcons
@@ -166,7 +167,7 @@ fun StreamsSheet(
                         items(visible, key = { it.key }, contentType = { "stream" }) { option ->
                             val enabled = option.kind == StreamKind.Direct || (option.kind == StreamKind.Torrent && torrentsReady)
                             StreamCard(
-                                option, enabled = enabled, onClick = { onPick(option.saved) },
+                                option, live = option.saved.infoHash?.let { ui.swarms[it] }, enabled = enabled, onClick = { onPick(option.saved) },
                                 onDownload = if (enabled) ({ onDownload(option.saved) }) else null,
                             )
                         }
@@ -287,7 +288,7 @@ private fun QualityBadge(quality: Quality) {
 }
 
 @Composable
-private fun StreamCard(option: StreamOption, enabled: Boolean, onClick: () -> Unit, onDownload: (() -> Unit)?) {
+private fun StreamCard(option: StreamOption, live: Swarm?, enabled: Boolean, onClick: () -> Unit, onDownload: (() -> Unit)?) {
     val source = remember { MutableInteractionSource() }
     Row(
         Modifier
@@ -297,7 +298,8 @@ private fun StreamCard(option: StreamOption, enabled: Boolean, onClick: () -> Un
             .background(PierrColors.SurfaceHigh)
             .clickable(interactionSource = source, indication = null, enabled = enabled, onClick = onClick)
             .padding(12.dp)
-            .graphicsLayer { alpha = if (enabled) 1f else 0.45f },
+            // Disabled, or a torrent nobody is seeding right now: still there, but dimmed.
+            .graphicsLayer { alpha = if (!enabled) 0.45f else if (live?.seeders == 0) 0.55f else 1f },
         verticalAlignment = Alignment.Top,
     ) {
         QualityBadge(option.quality)
@@ -324,9 +326,16 @@ private fun StreamCard(option: StreamOption, enabled: Boolean, onClick: () -> Un
                 }
                 Icon(kindIcon, null, tint = PierrColors.TextFaint, modifier = Modifier.size(13.dp))
                 Spacer(Modifier.width(5.dp))
+                val listed = option.seeders
                 val meta = listOfNotNull(
                     option.sizeLabel,
-                    option.seeders?.let { pluralStringResource(R.plurals.streams_seeds, it, it) },
+                    when {
+                        // What the addon saw when it indexed the torrent, then what the trackers say now.
+                        live != null && listed != null ->
+                            pluralStringResource(R.plurals.streams_seeds_live, live.seeders, listed, live.seeders)
+                        live != null -> pluralStringResource(R.plurals.streams_seeds, live.seeders, live.seeders)
+                        else -> listed?.let { pluralStringResource(R.plurals.streams_seeds, it, it) }
+                    },
                     option.source,
                     option.languages.joinToString(" ").takeIf { it.isNotBlank() },
                     if (option.kind == StreamKind.Torrent && !enabled) stringResource(R.string.streams_torrent_no_engine) else null,

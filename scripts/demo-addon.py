@@ -7,6 +7,10 @@ It serves Tears of Steel and Sintel streams and Tears of Steel subtitles from do
     python scripts/demo-addon.py --series tt0903747
 Also answers every episode of that series with Tears of Steel, to test series features on the
 emulator (next episode, skip intro, smart downloads). Not for pictures: the page shows real titles.
+
+    python scripts/demo-addon.py --torrents
+Also lists Sintel as a torrent (WebTorrent's public sample, well seeded) and a torrent nobody
+shares, listed with 20 seeds, to test live seed counts and "Try another stream".
 """
 import json
 import sys
@@ -54,6 +58,22 @@ SUBTITLES = {
     ],
 }
 
+
+if "--torrents" in sys.argv:
+    STREAMS["tt1727587"] += [
+        {
+            "name": "Open Movies\n1080p",
+            "title": "Sintel 1080p (torrent)\n👤 35 💾 129 MB ⚙️ WebTorrent",
+            "infoHash": "08ada5a7a6183aae1e09d831df6748d566095a10",
+            "behaviorHints": {"filename": "Sintel.mp4"},
+        },
+        {
+            "name": "Open Movies\n1080p",
+            "title": "Sintel 1080p (nobody shares this)\n👤 20 💾 1.2 GB ⚙️ Nowhere",
+            "infoHash": "5a1f0e4c2b9d7e3a6c8f1b0d4e2a9c7f3b5d8e61",
+            "behaviorHints": {"filename": "Sintel.dead.mkv"},
+        },
+    ]
 
 SERIES = sys.argv[sys.argv.index("--series") + 1] if "--series" in sys.argv else None
 if SERIES:

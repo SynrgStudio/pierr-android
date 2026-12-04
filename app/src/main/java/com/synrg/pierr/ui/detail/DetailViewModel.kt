@@ -20,7 +20,12 @@ import com.synrg.pierr.stremio.MarkVideo
 import com.synrg.pierr.stremio.StreamOption
 import com.synrg.pierr.stremio.StremioSync
 import android.os.SystemClock
+import com.synrg.pierr.stremio.StreamFallback
 import com.synrg.pierr.stremio.StreamRules
+import com.synrg.pierr.torrent.Swarm
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.joinAll
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.channels.Channel
@@ -51,6 +56,8 @@ data class StreamsUi(
     val error: String? = null,
     /** Choosing by itself ("Play the best stream right away"), until it plays or the user picks. */
     val auto: Boolean = false,
+    /** Live seed counts from the trackers, by info hash, as they come in. */
+    val swarms: Map<String, Swarm> = emptyMap(),
 )
 
 @Immutable
@@ -150,6 +157,9 @@ class DetailViewModel(
     val playRequests: Flow<PlaybackRequest> = _playRequests.receiveAsFlow()
 
     private var streamsJob: Job? = null
+    /** Torrents of the open list whose live counts were asked for, and the requests still out. */
+    private val scraped = HashSet<String>()
+    private val scrapes = mutableListOf<Job>()
     private var seasonJob: Job? = null
 
     private val _messages = Channel<String>(Channel.BUFFERED)
@@ -386,6 +396,8 @@ class DetailViewModel(
             return
         }
         _streams.value = StreamsUi(target, emptyList(), resume, auto = auto)
+        scraped.clear()
+        scrapes.clear()
         val stremioId = if (target.season != null) "$imdb:${target.season}:${target.episode}" else imdb
         val opened = SystemClock.elapsedRealtime()
         streamsJob = viewModelScope.launch {
@@ -404,11 +416,28 @@ class DetailViewModel(
                     if (i >= 0) groups[i] = update else groups += update
                     ui.copy(groups = groups)
                 }
+                scrapeLiveSeeds(update, target, opened)
                 autoPick(target, opened, force = false)
             }
+            // The live counts take about a second: the automatic choice waits for them, briefly.
+            withTimeoutOrNull(SCRAPE_WAIT_MS) { scrapes.toList().joinAll() }
             deadline?.cancel()
             autoPick(target, opened, force = true)
             _streams.update { ui -> if (ui != null && ui.groups.isEmpty()) ui.copy(error = Strings.get(R.string.streams_error_no_addons)) else ui }
+        }
+    }
+
+    /** Asks the trackers how many seed the torrents [update] brought, right now. */
+    private fun CoroutineScope.scrapeLiveSeeds(update: AddonStreams, target: StreamTarget, opened: Long) {
+        val loaded = update as? AddonStreams.Loaded ?: return
+        if (!graph.torrents.available) return
+        val hashes = loaded.streams.mapNotNull { it.saved.infoHash }.filter { scraped.add(it) }
+        if (hashes.isEmpty()) return
+        scrapes += launch {
+            val swarms = runCatching { graph.trackers.scrape(hashes) }.getOrDefault(emptyMap())
+            _streams.update { ui -> if (ui == null || ui.target != target) ui else ui.copy(swarms = ui.swarms + swarms) }
+            scrapes.remove(coroutineContext[Job])
+            autoPick(target, opened, force = false)
         }
     }
 
@@ -420,7 +449,9 @@ class DetailViewModel(
         val ui = _streams.value ?: return
         if (!ui.auto || ui.target != target) return
         val done = ui.groups.isNotEmpty() && ui.groups.none { it is AddonStreams.Loading }
-        val options = ui.groups.filterIsInstance<AddonStreams.Loaded>().flatMap { it.streams }
+        // A torrent's seeds as they are now, once the trackers answered: wait for them unless forced.
+        if (!force && scrapes.any { it.isActive }) return
+        val options = StreamFallback.withLiveSeeds(ui.groups.filterIsInstance<AddonStreams.Loaded>().flatMap { it.streams }, ui.swarms)
         val previous = if (type == MediaType.Tv) lastStreamOfTitle() else null
         val best = StreamRules.pick(options, graph.settings.current, graph.torrents.available, previous)
         val waited = SystemClock.elapsedRealtime() - opened >= AUTO_SOON_MS
@@ -470,5 +501,8 @@ class DetailViewModel(
         const val AUTO_SOON_MS = 5_000L
         /** And never longer than this. */
         const val AUTO_LATEST_MS = 12_000L
+
+        /** How long the automatic choice waits for the trackers' live seed counts. */
+        const val SCRAPE_WAIT_MS = 4_000L
     }
 }

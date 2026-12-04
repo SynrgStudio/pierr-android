@@ -424,6 +424,15 @@ fun PlayerScreen(player: ExoPlayer, controller: PlayerActivity) {
             }
         }
 
+        if (status.noPeers && status.error == null && !lockActive) {
+            NoPeersCard(
+                canSwitch = status.request?.stremioId != null,
+                onSwitch = controller::tryAnotherStream,
+                onWait = controller::keepWaiting,
+                modifier = Modifier.align(Alignment.BottomCenter).padding(start = 24.dp, end = 24.dp, bottom = 96.dp),
+            )
+        }
+
         status.error?.let { message ->
             ErrorPanel(message, onRetry = controller::retry, onBack = { controller.finish() })
         }
@@ -889,6 +898,30 @@ private fun DataWarningPanel(connection: Connection, onPlay: () -> Unit, onCance
                 GlassButton(stringResource(R.string.common_cancel), null, onCancel)
                 PrimaryButton(stringResource(R.string.player_play_anyway), HIcons.Play, onPlay)
             }
+        }
+    }
+}
+
+/** A torrent loading with nobody sharing it: try another stream, or keep waiting. */
+@Composable
+private fun NoPeersCard(canSwitch: Boolean, onSwitch: () -> Unit, onWait: () -> Unit, modifier: Modifier) {
+    Column(
+        modifier.widthIn(max = 460.dp).clip(RoundedCornerShape(20.dp)).background(PierrColors.Surface).padding(20.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Text(stringResource(R.string.player_no_peers_title), style = MaterialTheme.typography.titleMedium, color = Color.White)
+        Spacer(Modifier.height(6.dp))
+        val seconds = (PlayerActivity.NO_PEERS_MS / 1000).toInt()
+        Text(
+            pluralStringResource(R.plurals.player_no_peers_body, seconds, seconds),
+            style = MaterialTheme.typography.bodyMedium,
+            color = PierrColors.TextDim,
+            textAlign = TextAlign.Center,
+        )
+        Spacer(Modifier.height(16.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+            GlassButton(stringResource(R.string.player_keep_waiting), HIcons.Close, onWait)
+            if (canSwitch) PrimaryButton(stringResource(R.string.player_try_other_stream), HIcons.Refresh, onSwitch)
         }
     }
 }

@@ -28,6 +28,7 @@ import com.synrg.pierr.tmdb.TmdbApi
 import com.synrg.pierr.tmdb.Wikidata
 import com.synrg.pierr.torrent.AndroidTorrentBackend
 import com.synrg.pierr.torrent.TorrentEngine
+import com.synrg.pierr.torrent.TrackerScrape
 import com.synrg.pierr.update.Updater
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -79,6 +80,7 @@ class AppGraph(val app: Application) {
 
     val meta: Metadata by lazy { Metadata(settings, TmdbApi(http, json, settings), TmdbAddon(http, json, settings), Wikidata(http, json, userAgent)) }
     val addons: AddonRepository by lazy { AddonRepository(http, json, settings) }
+    val trackers: TrackerScrape by lazy { TrackerScrape() }
     val stremio: StremioAccount by lazy { StremioAccount(http, json, settings, addons) }
     val sync: StremioSync by lazy { StremioSync(stremio, addons, settings, progress, watchlist, meta, scope) }
     val marks: WatchedMarks by lazy { WatchedMarks(progress, sync) }

@@ -59,6 +59,7 @@ import com.synrg.pierr.data.SubtitleShift
 import com.synrg.pierr.data.TrackPref
 import com.synrg.pierr.graph
 import com.synrg.pierr.stremio.AddonStreams
+import com.synrg.pierr.stremio.StreamFallback
 import com.synrg.pierr.stremio.StreamKind
 import com.synrg.pierr.stremio.StreamOption
 import com.synrg.pierr.stremio.StremioSubtitle
@@ -106,6 +107,8 @@ data class PlayerStatus(
     val introUsed: Boolean = false,
     /** The second subtitle on screen (drawn by the app, at the top). */
     val second: StremioSubtitle? = null,
+    /** A torrent still loading with no peers for a while: offers another stream. */
+    val noPeers: Boolean = false,
 )
 
 @Immutable
@@ -120,6 +123,9 @@ class PlayerActivity : ComponentActivity() {
     companion object {
         private const val EXTRA = "request"
         private const val PREFETCH_BEFORE_END_MS = 180_000L
+
+        /** A torrent that loads this long without a single peer gets "Try another stream". */
+        const val NO_PEERS_MS = 20_000L
 
         /** From the media notification: show the player as it is. */
         private const val ACTION_SHOW = "com.synrg.harbor.player.SHOW"
@@ -151,6 +157,13 @@ class PlayerActivity : ComponentActivity() {
     private var userPickedText = false
     private var savedSubtitle: SubtitleChoice? = null
     private var advancing = false
+    private var peersJob: Job? = null
+    /** "Keep waiting" (or already switching): no more "nobody is sharing this" for this stream. */
+    private var noPeersHidden = false
+    /** Streams of this video that found nobody sharing them: "Try another stream" skips them. */
+    private val tried = HashSet<String>()
+    private var triedFor: String? = null
+    private var switching = false
     private val subtitleTiming = SubtitleTiming()
     /** "Play anyway" on mobile data counts for the rest of this player session. */
     private var dataApproved = false
@@ -634,6 +647,12 @@ class PlayerActivity : ComponentActivity() {
         userPickedText = false
         subsJob?.cancel()
         subsJob = null
+        peersJob?.cancel()
+        noPeersHidden = false
+        if (triedFor != request.progressKey) {
+            tried.clear()
+            triedFor = request.progressKey
+        }
         val preparing = if (request.stream.infoHash != null && request.stream.url == null) Strings.get(R.string.player_connecting_torrent) else Strings.get(R.string.player_loading)
         _status.value = PlayerStatus(
             request = request,
@@ -645,6 +664,7 @@ class PlayerActivity : ComponentActivity() {
         player.stop()
         player.clearMediaItems()
         applyLanguagePreferences(request)
+        if (request.stream.url == null && request.stream.infoHash != null) peersJob = lifecycleScope.launch { watchPeers() }
         loadJob = lifecycleScope.launch {
             if (previousTorrent != null && previousTorrent != preparedTorrent?.second?.torrentId) {
                 graph.torrents.close(previousTorrent)
@@ -682,6 +702,69 @@ class PlayerActivity : ComponentActivity() {
             player.play()
             startProgressLoop()
         }
+    }
+
+    /**
+     * Shows "nobody is sharing this" once the torrent has been loading for [NO_PEERS_MS] without
+     * a single peer (from a magnet, it can't even get the file list then), and hides it when one
+     * shows up.
+     */
+    private suspend fun watchPeers() {
+        var since = SystemClock.elapsedRealtime()
+        while (true) {
+            delay(1_000)
+            val s = _status.value
+            val loading = s.preparing != null || player.playbackState == Player.STATE_BUFFERING
+            val waiting = loading && s.error == null && s.dataWarning == null && (s.torrent?.peers ?: 0) == 0
+            val now = SystemClock.elapsedRealtime()
+            if (!waiting) since = now
+            val show = waiting && !noPeersHidden && now - since >= NO_PEERS_MS
+            if (show != s.noPeers) _status.update { it.copy(noPeers = show) }
+        }
+    }
+
+    /** "Keep waiting": the torrent goes on looking for peers, without the card. */
+    fun keepWaiting() {
+        noPeersHidden = true
+        _status.update { it.copy(noPeers = false) }
+    }
+
+    /**
+     * "Try another stream": asks the addons again and plays the best other stream with people
+     * sharing it now (live tracker counts), from the same position.
+     */
+    fun tryAnotherStream() {
+        val request = _status.value.request ?: return
+        if (switching) return
+        switching = true
+        noPeersHidden = true
+        StreamFallback.identity(request.stream)?.let { tried += it }
+        val position = player.currentPosition.takeIf { it > 0 } ?: request.startPositionMs
+        statsJob?.cancel()
+        _status.update { it.copy(noPeers = false, torrent = null, preparing = Strings.get(R.string.player_finding_other_stream)) }
+        lifecycleScope.launch {
+            val other = runCatching { findOtherStream(request) }.getOrNull()
+            switching = false
+            if (_status.value.request !== request) return@launch
+            if (other == null) {
+                _status.update { it.copy(preparing = null, error = Strings.get(R.string.player_error_no_other_stream)) }
+            } else {
+                start(request.copy(stream = other.saved, startPositionMs = position))
+            }
+        }
+    }
+
+    private suspend fun findOtherStream(request: PlaybackRequest): StreamOption? {
+        val id = request.stremioId ?: return null
+        val found = mutableListOf<StreamOption>()
+        withTimeoutOrNull(20_000) {
+            graph.addons.streams(request.type.stremio, id).collect { update ->
+                if (update is AddonStreams.Loaded) found += update.streams
+            }
+        }
+        val torrents = graph.torrents.available
+        val swarms = if (torrents) graph.trackers.scrape(found.mapNotNull { it.saved.infoHash }) else emptyMap()
+        return StreamFallback.next(StreamFallback.withLiveSeeds(found, swarms), request.stream, tried, torrents)
     }
 
     /** The answer to the mobile-data warning: play anyway, or leave the player. */
