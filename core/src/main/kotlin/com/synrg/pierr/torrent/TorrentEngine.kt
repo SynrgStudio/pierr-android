@@ -66,22 +66,22 @@ data class FileProgress(val done: Long, val total: Long, val downloadBps: Long, 
     val complete: Boolean get() = total > 0 && done >= total
 }
 
-/** Most Torrentio results carry no trackers; like Stremio, add well-known public ones. */
+/**
+ * Most Torrentio results carry no trackers; like Stremio, add well-known public ones. This is the
+ * fallback: [TrackerList] keeps an up-to-date list once it could fetch one.
+ */
 private val DEFAULT_TRACKERS = listOf(
     "udp://tracker.opentrackr.org:1337/announce",
     "udp://open.demonii.com:1337/announce",
     "udp://open.stealth.si:80/announce",
     "udp://tracker.torrent.eu.org:451/announce",
-    "udp://exodus.desync.com:6969/announce",
     "udp://explodie.org:6969/announce",
     "udp://tracker.dler.org:6969/announce",
     "udp://tracker.qu.ax:6969/announce",
     "udp://tracker.theoks.net:6969/announce",
     "udp://open.tracker.cl:1337/announce",
     "udp://tracker-udp.gbitt.info:80/announce",
-    "udp://opentracker.io:6969/announce",
     "http://tracker.opentrackr.org:1337/announce",
-    "https://tracker.tamersunion.org:443/announce",
 )
 
 /** How long a warmed-up torrent ([TorrentEngine.warmUp]) runs if nobody plays it. */
@@ -125,6 +125,14 @@ class TorrentEngine(
         .readTimeout(90, TimeUnit.SECONDS)
         .build()
 
+    /** The public trackers added to every magnet: fetched from ngosang/trackerslist, or [DEFAULT_TRACKERS]. */
+    private val trackers = TrackerList(File(stateDir, "trackers.txt"), DEFAULT_TRACKERS, fetch = { url ->
+        http.newCall(Request.Builder().url(url).build()).execute().use { r ->
+            if (!r.isSuccessful) throw IOException("HTTP ${r.code}")
+            r.body.string()
+        }
+    })
+
     private suspend fun ensureStarted(): Int = mutex.withLock {
         if (port > 0) return port
         if (!available) throw IOException(CoreStrings.get(CoreText.TorrentEngineMissing))
@@ -136,6 +144,7 @@ class TorrentEngine(
             if (p <= 0) throw IOException(CoreStrings.get(CoreText.TorrentEngineNotStarted, backend.lastError() ?: CoreStrings.get(CoreText.TorrentUnknownError)))
             port = p
         }
+        scope.launch(Dispatchers.IO) { runCatching { trackers.refresh() } }
         watchNetwork()
         waitForDht()
         port
@@ -258,7 +267,7 @@ class TorrentEngine(
         val port = ensureStarted()
         val magnet = buildString {
             append("magnet:?xt=urn:btih:").append(hash)
-            (stream.trackers + DEFAULT_TRACKERS).distinct().take(40).forEach { append("&tr=").append(URLEncoder.encode(it, "UTF-8")) }
+            (stream.trackers + trackers.current).distinct().take(40).forEach { append("&tr=").append(URLEncoder.encode(it, "UTF-8")) }
         }
         val query = buildString {
             append("overwrite=true")
