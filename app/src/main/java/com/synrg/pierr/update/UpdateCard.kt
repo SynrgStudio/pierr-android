@@ -94,11 +94,11 @@ private fun Card(title: String, body: String, modifier: Modifier, actions: @Comp
     }
 }
 
-/** The release notes in short: each item's bold lead ("**New tab:** …" → "New tab"), or its text. */
+/** The release notes in short: each item's bold lead ("**New tab:** …" → "New tab"), or its text; no headings ("### New"). */
 private fun notesPreview(notes: String): String =
     notes.substringBefore("\n---").lines()
         .map { it.trim().removePrefix("- ") }
-        .filter { it.isNotBlank() }
+        .filter { it.isNotBlank() && !it.startsWith("#") }
         .map { line ->
             val lead = if (line.startsWith("**")) line.removePrefix("**").substringBefore("**") else line
             lead.replace("**", "").replace("`", "").trim().removeSuffix(":")
