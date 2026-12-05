@@ -45,7 +45,7 @@ These rules come before everything else in this corpus.
      app's own screen already does).
    *Why: licenses and honesty about the pictures.*
 
-7. **Only what a release has.** The corpus describes 0.13.0. Nothing that isn't in a published release is announced
+7. **Only what a release has.** The corpus describes 0.13.1. Nothing that isn't in a published release is announced
    or shown, and `limits.md` is not a roadmap.
    *Why: someone who installs the app from the page must find what the page shows.*
 

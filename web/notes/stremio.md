@@ -64,8 +64,8 @@ library records.
 
 - **On the phone:** when a pull brings a newer position for a title from elsewhere, Home shows a card ("Pick up
   where you left off", with Keep watching and Not now), for `handoff_window_hours` hours. With the app closed, a
-  background job checks every `handoff_check_min` minutes on Wi-Fi and shows a notification; it only downloads the
-  library when the account says something changed. The notification can be turned off in Settings (the switch
+  background job checks every `handoff_check_min` minutes and shows a notification (with any connection since
+  0.13.1; before, only on Wi-Fi); it only downloads the library when the account says something changed. The notification can be turned off in Settings (the switch
   shows when signed in). Since 0.13.0 it has a **Download the rest** button (`downloads.md`).
 - **Sending:** the player's devices button pauses and writes the position at once, so it is on the account before
   the other device looks. Stopping the player the usual way also writes it, as before.

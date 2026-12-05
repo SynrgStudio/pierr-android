@@ -5,7 +5,7 @@
 [project]
 name = "Pierr for Android"
 short_name = "Pierr"
-version = "0.13.0"
+version = "0.13.1"
 released = 2026-12-05
 license = "GPL-3.0-or-later"
 platforms = ["Android 10 or later"]
@@ -40,15 +40,15 @@ icon = "icon.svg"
 [facts.apk_mb]
 value = 21.0
 unit = "MB"
-what = "size of the arm64-v8a APK of 0.13.0 as published (21,048,765 bytes), in decimal MB; it includes the torrent engine, the FFmpeg audio decoder and Google's Cast library"
-source = "GitHub release v0.13.0, asset Pierr-0.13.0-arm64-v8a.apk (SHA-256 12cdda3b1ad242e796e3807a666d41016d0d8675d5412eabd16dded12114fdef)"
+what = "size of the arm64-v8a APK of 0.13.1 as published (21,049,341 bytes), in decimal MB; it includes the torrent engine, the FFmpeg audio decoder and Google's Cast library"
+source = "GitHub release v0.13.1, asset Pierr-0.13.1-arm64-v8a.apk (SHA-256 630d6087161d4bf9f9d4e8bea40c5eaeb88a05dc73f3507fb0366ac16e8ed8ed)"
 date = 2026-12-05
 
 [facts.apk_x86_64_mb]
 value = 22.8
 unit = "MB"
-what = "size of the x86_64 APK of 0.13.0 as published (22,843,980 bytes), in decimal MB"
-source = "GitHub release v0.13.0, asset Pierr-0.13.0-x86_64.apk (SHA-256 1e8fcbb62f3dad53a7e64c29570594939f981f1c96dadb7a577f22f07db3de08)"
+what = "size of the x86_64 APK of 0.13.1 as published (22,844,556 bytes), in decimal MB"
+source = "GitHub release v0.13.1, asset Pierr-0.13.1-x86_64.apk (SHA-256 2a1260a8b06cffd69342832801aa3675c43708833b1e562653afaf60e4bf5a8d)"
 date = 2026-12-05
 
 [facts.min_android]
@@ -179,9 +179,9 @@ date = 2026-12-03
 [facts.handoff_check_min]
 value = 15
 unit = "minutes"
-what = "how often the background job checks the Stremio account for something left on another device, on Wi-Fi or another unmetered network"
-source = "handoff/Handoff.kt (HandoffCheckJob, PERIOD_MS) at v0.11.0"
-date = 2026-12-03
+what = "how often the background job checks the Stremio account for something left on another device; with any network since 0.13.1 (before, only on Wi-Fi or another unmetered network), or only on Wi-Fi with the \"Check only on Wi-Fi\" setting"
+source = "handoff/Handoff.kt (HandoffCheckJob, PERIOD_MS) at v0.11.0; core/PeriodicChecks.kt at v0.13.1"
+date = 2026-12-05
 
 [facts.dht_wait_s]
 value = 8
@@ -288,7 +288,7 @@ date = 2026-11-26
 [facts.episode_check_hours]
 value = 6
 unit = "hours"
-what = "how often the background job checks the followed series for new episodes"
+what = "how often the background job checks the followed series for new episodes; with any network, or only on Wi-Fi with the \"Check only on Wi-Fi\" setting (0.13.1)"
 source = "episodes/EpisodeAlerts.kt (PERIOD_MS) at v0.7.0"
 date = 2026-11-26
 

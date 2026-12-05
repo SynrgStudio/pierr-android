@@ -32,6 +32,9 @@ language. The list refreshes when the tab is opened and it's more than 3 hours o
 
 - A background job (Android's JobScheduler, so it costs almost nothing) checks the followed series every
   `episode_check_hours` hours and notifies about episodes that came out since the last check.
+- Since 0.13.1 the background checks (new episodes, and "Keep watching here?" in `stremio.md`) run with any
+  connection, mobile data included; each one uses a few KB. **Check only on Wi-Fi** in Settings keeps them on Wi-Fi
+  (or another unmetered network), and then the alerts wait until the phone connects. It is off by default.
 - Tapping the notification opens that series at the right season.
 - Each series has a bell on its page to silence it; the bell is the same setting as Stremio's "notify me about new
   videos" and syncs with the account.

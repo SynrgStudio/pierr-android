@@ -1,5 +1,16 @@
 # Changes to Pierr for Android's corpus
 
+## 2026-12-05 (0.13.1)
+
+- For Pierr for Android 0.13.1.
+- `facts.toml`: version; APK sizes of the published release (21.0 and 22.8 MB, unchanged when rounded); the
+  `handoff_check_min` and `episode_check_hours` facts say the checks run with any network, or only on Wi-Fi with the
+  new setting.
+- `stremio.md`: the handoff check no longer waits for Wi-Fi.
+- `continue-and-alerts.md`: the "Check only on Wi-Fi" setting.
+- `rules.md`: rule 7 says 0.13.1.
+- What stops being true: "the handoff notification only comes on Wi-Fi".
+
 ## 2026-12-05 (0.13.0)
 
 - For Pierr for Android 0.13.0.
