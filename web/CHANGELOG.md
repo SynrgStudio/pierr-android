@@ -8,7 +8,7 @@
   before where it was left, the seek bar's floor, the online fallback, the sparse file.
 - `stremio.md`: the handoff notification's new button.
 - `rules.md`: rule 7 says 0.13.0.
-- APK sizes follow once the release is published.
+- APK sizes of the published release: 21.0 and 22.8 MB (unchanged when rounded).
 - No pictures of the button or the menu item yet.
 
 ## 2026-12-04 (0.12.0)

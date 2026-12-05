@@ -40,16 +40,16 @@ icon = "icon.svg"
 [facts.apk_mb]
 value = 21.0
 unit = "MB"
-what = "size of the arm64-v8a APK of 0.12.0 as published (20,998,873 bytes), in decimal MB; it includes the torrent engine, the FFmpeg audio decoder and Google's Cast library"
-source = "GitHub release v0.12.0, asset Pierr-0.12.0-arm64-v8a.apk (SHA-256 742102cac8310d930ba3b825fce505ac26043a4541394d7e3691c7d477d940ef)"
-date = 2026-12-04
+what = "size of the arm64-v8a APK of 0.13.0 as published (21,048,765 bytes), in decimal MB; it includes the torrent engine, the FFmpeg audio decoder and Google's Cast library"
+source = "GitHub release v0.13.0, asset Pierr-0.13.0-arm64-v8a.apk (SHA-256 12cdda3b1ad242e796e3807a666d41016d0d8675d5412eabd16dded12114fdef)"
+date = 2026-12-05
 
 [facts.apk_x86_64_mb]
 value = 22.8
 unit = "MB"
-what = "size of the x86_64 APK of 0.12.0 as published (22,794,088 bytes), in decimal MB"
-source = "GitHub release v0.12.0, asset Pierr-0.12.0-x86_64.apk (SHA-256 bb650c6ccd98de4ca745bfa364935d08e8b96edb99b30665c1f17b33846ec19e)"
-date = 2026-12-04
+what = "size of the x86_64 APK of 0.13.0 as published (22,843,980 bytes), in decimal MB"
+source = "GitHub release v0.13.0, asset Pierr-0.13.0-x86_64.apk (SHA-256 1e8fcbb62f3dad53a7e64c29570594939f981f1c96dadb7a577f22f07db3de08)"
+date = 2026-12-05
 
 [facts.min_android]
 value = 10
