@@ -84,8 +84,9 @@ Since 0.14.0, a stream can be downloaded on another device signed in to the same
 0.14.0, or Pierr for Windows 0.4.0), from the phone and the other way around. Like Keep watching, there is no server
 of Pierr's own: the request is a hidden record in the account's library.
 
-- **Choosing:** when the account has other devices, a stream's download button opens a menu: "Download on" this
-  phone, or one of the others by name (a phone or computer icon). With no other devices it downloads here, as before.
+- **Choosing:** signed in, a stream's download button opens a menu: "Download on" this phone, or one of the others
+  by name (a phone or computer icon). With no other devices yet, the menu has this phone and a note on how they show
+  up (since 0.14.1; in 0.14.0 the button then downloaded here without asking). Signed out, it downloads here.
 - **Arriving:** the other device starts it the next time it checks the account: within a minute with Pierr open (the
   app looks every `foreground_check_s` seconds while on screen), or at the background check every
   `handoff_check_min` minutes on a phone. A request older than `send_window_days` days is not started.

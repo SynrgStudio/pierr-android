@@ -1,5 +1,14 @@
 # Changes to Pierr for Android's corpus
 
+## 2026-12-05 (0.14.1)
+
+- For Pierr for Android 0.14.1, a fix release.
+- `facts.toml`: version; APK sizes of the published release (21.1 and 22.9 MB, unchanged when rounded).
+- `stremio.md`, `downloads.md`: signed in, the download button always asks where; with no other devices yet the menu
+  has this phone and a note on how they show up. `rules.md`: rule 7 says 0.14.1.
+- What stops being true: "with no other devices, the download button downloads here" (only signed out now).
+- The picture `streams-download-on.jpg` (with a device in the menu) is still right.
+
 ## 2026-12-05 (credits)
 
 - `rules.md`, rule 6: `streams-download-on.jpg` and `devices-received-notification.jpg` show Tears of Steel (its
