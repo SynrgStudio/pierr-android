@@ -1,6 +1,11 @@
 package com.synrg.pierr.ui.continuewatching
 
 import android.text.format.DateFormat
+import android.widget.Toast
+import com.synrg.pierr.downloads.DownloadStatus
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -76,8 +81,10 @@ fun ContinueScreen(
     onDetails: (ProgressEntry) -> Unit,
     onShow: (CalendarEpisode) -> Unit,
 ) {
-    val graph = LocalContext.current.graph
+    val context = LocalContext.current
+    val graph = context.graph
     val entries by remember { graph.progress.inProgress }.collectAsState(initial = null)
+    val downloads by graph.downloads.items.collectAsState()
     val calendar by graph.episodes.state.collectAsState()
     val all by remember { graph.progress.entries }.collectAsState(initial = emptyMap())
     LaunchedEffect(Unit) { runCatching { graph.episodes.refreshIfStale() } }
@@ -109,8 +116,16 @@ fun ContinueScreen(
             items(list, key = { it.key }, contentType = { "row" }) { entry ->
                 ContinueRow(
                     entry,
+                    downloaded = downloads.items.any { it.id == entry.key && it.status != DownloadStatus.Failed },
                     onClick = { onResume(entry) },
                     onDetails = { onDetails(entry) },
+                    onDownloadRest = {
+                        Toast.makeText(context, context.getString(R.string.downloads_rest_queued, entry.title), Toast.LENGTH_SHORT).show()
+                        graph.scope.launch {
+                            val queued = runCatching { graph.autoDownloads.downloadRest(entry) }.getOrDefault(false)
+                            if (!queued) withContext(Dispatchers.Main) { Toast.makeText(context, R.string.downloads_rest_no_source, Toast.LENGTH_LONG).show() }
+                        }
+                    },
                     onRemove = {
                         graph.progress.dismiss(entry.type, entry.tmdbId)
                         graph.sync.dismissed(entry)
@@ -223,7 +238,15 @@ private fun airLabel(millis: Long, released: Boolean): String {
 }
 
 @Composable
-private fun ContinueRow(entry: ProgressEntry, onClick: () -> Unit, onDetails: () -> Unit, onRemove: () -> Unit, onWatched: () -> Unit) {
+private fun ContinueRow(
+    entry: ProgressEntry,
+    downloaded: Boolean,
+    onClick: () -> Unit,
+    onDetails: () -> Unit,
+    onDownloadRest: () -> Unit,
+    onRemove: () -> Unit,
+    onWatched: () -> Unit,
+) {
     var menu by remember { mutableStateOf(false) }
     Row(
         Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp))
@@ -288,6 +311,14 @@ private fun ContinueRow(entry: ProgressEntry, onClick: () -> Unit, onDetails: ()
                     leadingIcon = { Icon(HIcons.Info, null, modifier = Modifier.size(20.dp)) },
                     onClick = { menu = false; onDetails() },
                 )
+                if (!downloaded) {
+                    // From a little before where it was left to the end, to watch offline.
+                    DropdownMenuItem(
+                        text = { Text(stringResource(R.string.downloads_rest_action)) },
+                        leadingIcon = { Icon(HIcons.Download, null, modifier = Modifier.size(20.dp)) },
+                        onClick = { menu = false; onDownloadRest() },
+                    )
+                }
                 DropdownMenuItem(
                     text = { Text(stringResource(if (entry.episode != null) R.string.watched_mark_episode else R.string.watched_mark_movie)) },
                     leadingIcon = { Icon(HIcons.CheckCircle, null, modifier = Modifier.size(20.dp)) },

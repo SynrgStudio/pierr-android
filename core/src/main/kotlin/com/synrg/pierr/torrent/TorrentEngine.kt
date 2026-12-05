@@ -59,7 +59,7 @@ data class TorrentStats(
 )
 
 @Immutable
-data class TorrentStream(val url: String, val torrentId: Int, val fileName: String?, val fileIdx: Int = 0)
+data class TorrentStream(val url: String, val torrentId: Int, val fileName: String?, val fileIdx: Int = 0, val length: Long = 0)
 
 /** How far a download's file is, and where librqbit is writing it. */
 data class FileProgress(val done: Long, val total: Long, val downloadBps: Long, val peers: Int, val file: File?) {
@@ -305,7 +305,7 @@ class TorrentEngine(
         // Re-adding a known torrent returns it as it was (possibly paused by a previous close()).
         runCatching { call(Request.Builder().url("$base/torrents/$id/start").post(ByteArray(0).toRequestBody()).build()) }
         val name = files.getOrNull(fileIdx)?.second
-        return TorrentStream("$base/torrents/$id/stream/$fileIdx", id, name, fileIdx)
+        return TorrentStream("$base/torrents/$id/stream/$fileIdx", id, name, fileIdx, files.getOrNull(fileIdx)?.third ?: 0L)
     }
 
     private fun saveMetadata(torrentId: Int, hash: String) {
@@ -325,6 +325,29 @@ class TorrentEngine(
 
     /** Like [open], for a download: the torrent keeps running until [forget] (or [pause]). */
     suspend fun openForDownload(stream: SavedStream): TorrentStream = add(stream).also { pinned += it.torrentId }
+
+    /**
+     * Like [openForDownload], with no file selected: only what is read through [TorrentStream.url]
+     * downloads (librqbit fetches the pieces a stream reads, selected or not). For saving part of
+     * a file.
+     */
+    suspend fun openForPartialDownload(stream: SavedStream): TorrentStream {
+        val opened = openForDownload(stream)
+        // librqbit refuses the change while it checks the data already on disk (a torrent added again).
+        val until = System.currentTimeMillis() + 10 * 60_000
+        while (true) {
+            val result = runCatching {
+                call(
+                    Request.Builder().url("$base/torrents/${opened.torrentId}/update_only_files")
+                        .post("""{"only_files":[]}""".toRequestBody("application/json".toMediaType()))
+                        .build(),
+                )
+            }
+            if (result.isSuccess) return opened
+            if (System.currentTimeMillis() > until) throw result.exceptionOrNull()!!
+            delay(500)
+        }
+    }
 
     suspend fun pause(torrentId: Int) {
         if (port <= 0) return

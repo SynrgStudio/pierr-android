@@ -125,7 +125,7 @@ private sealed interface Hud {
 }
 
 @Composable
-fun PlayerScreen(player: ExoPlayer, controller: PlayerActivity) {
+fun PlayerScreen(player: Player, controller: PlayerActivity) {
     val context = LocalContext.current
     val status by controller.status.collectAsStateWithLifecycle()
     val ui = remember(player) { UiPlayerState(player) }

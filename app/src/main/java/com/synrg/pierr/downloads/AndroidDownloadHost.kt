@@ -18,6 +18,8 @@ class AndroidDownloadHost(private val app: Application) : DownloadHost {
     }?.let { File(it, "downloads").apply { mkdirs() } }
 
     override fun startQueue() {
-        ContextCompat.startForegroundService(app, Intent(app, DownloadService::class.java))
+        // Android can refuse it from the background (a download queued by the service itself,
+        // which then runs the queue anyway).
+        runCatching { ContextCompat.startForegroundService(app, Intent(app, DownloadService::class.java)) }
     }
 }

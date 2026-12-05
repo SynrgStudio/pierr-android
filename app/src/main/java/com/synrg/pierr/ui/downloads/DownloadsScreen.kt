@@ -47,6 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil3.compose.AsyncImage
 import com.synrg.pierr.R
+import com.synrg.pierr.player.formatTime
 import com.synrg.pierr.data.Img
 import com.synrg.pierr.downloads.DownloadItem
 import com.synrg.pierr.downloads.DownloadSpeed
@@ -72,7 +73,7 @@ fun DownloadsScreen(bottomPadding: Dp, onBack: () -> Unit, onPlay: (DownloadItem
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(stringResource(R.string.downloads_title), style = MaterialTheme.typography.headlineSmall)
-                val used = items.sumOf { it.localFile?.length() ?: 0L }
+                val used = items.sumOf { it.savedBytes }
                 val free = remember(items.size) { runCatching { StatFs(graph.downloads.dir.path).availableBytes }.getOrDefault(0L) }
                 Text(
                     stringResource(R.string.downloads_storage, formatBytes(used), formatBytes(free)),
@@ -201,8 +202,13 @@ private fun DownloadRow(
 @Composable
 private fun statusLine(item: DownloadItem, speed: DownloadSpeed?): String {
     val sizes = if (item.total > 0) stringResource(R.string.downloads_size_of, formatBytes(item.bytes), formatBytes(item.total)) else null
-    return when (item.status) {
-        DownloadStatus.Done -> listOfNotNull(stringResource(R.string.downloads_downloaded), item.localFile?.length()?.let(::formatBytes)).joinToString(" · ")
+    // Only the rest of the video: from where it starts.
+    val from = if (item.partial) stringResource(R.string.downloads_from, formatTime(item.fromMs)) + " · " else ""
+    return from + when (item.status) {
+        DownloadStatus.Done -> listOfNotNull(
+            stringResource(R.string.downloads_downloaded),
+            item.savedBytes.takeIf { it > 0 }?.let(::formatBytes),
+        ).joinToString(" · ")
         DownloadStatus.Downloading -> listOfNotNull(
             "${(item.fraction * 100).toInt()}%",
             speed?.bps?.takeIf { it > 0 }?.let { formatBytes(it) + "/s" },

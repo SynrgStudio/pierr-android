@@ -136,6 +136,8 @@ class PlayerActivity : ComponentActivity() {
 
     private val graph get() = applicationContext.graph
     private lateinit var player: ExoPlayer
+    /** [player] for the controls and the media session: seeks stop where a partial download starts. */
+    private lateinit var floor: FloorPlayer
     /** Headphones', Bluetooth and keyboard media keys, and through [PlaybackService] Android's media controls. */
     private var mediaSession: MediaSession? = null
     /** "Load a subtitle file": Android's file picker. */
@@ -186,8 +188,9 @@ class PlayerActivity : ComponentActivity() {
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         hideSystemBars()
         player = buildPlayer()
+        floor = FloorPlayer(player)
         mediaSession = runCatching {
-            MediaSession.Builder(this, player)
+            MediaSession.Builder(this, floor)
                 .setId("player")
                 // Android's media card and notification: 10 s back and forward where "previous" and
                 // "next" would go (there is no playlist), like the player's own buttons.
@@ -222,7 +225,7 @@ class PlayerActivity : ComponentActivity() {
         }
         setContent {
             PierrTheme {
-                PlayerScreen(player = player, controller = this)
+                PlayerScreen(player = floor, controller = this)
             }
         }
         load(intent)
@@ -287,6 +290,7 @@ class PlayerActivity : ComponentActivity() {
         }
 
         override fun onPlayerError(error: PlaybackException) {
+            if (playRestOnline()) return
             val message = when (error.errorCode) {
                 PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_FAILED,
                 PlaybackException.ERROR_CODE_IO_NETWORK_CONNECTION_TIMEOUT -> Strings.get(R.string.player_error_connection_lost)
@@ -663,6 +667,7 @@ class PlayerActivity : ComponentActivity() {
         )
         player.stop()
         player.clearMediaItems()
+        floor.floorMs = request.minPositionMs
         applyLanguagePreferences(request)
         if (request.stream.url == null && request.stream.infoHash != null) peersJob = lifecycleScope.launch { watchPeers() }
         loadJob = lifecycleScope.launch {
@@ -920,6 +925,20 @@ class PlayerActivity : ComponentActivity() {
             graph.progress.flush()
             graph.sync.progressChanged(entry, immediate = handOff) // pauses, exits and endings reach the Stremio account
         }
+    }
+
+    /**
+     * A download of only the rest of the video that fails to play (it guessed wrong where in the
+     * file the position is, so it hit the hole): the source it was downloaded from, from the same
+     * position, when there is internet. False when that isn't possible.
+     */
+    private fun playRestOnline(): Boolean {
+        val request = _status.value.request ?: return false
+        if (request.minPositionMs <= 0 || graph.network.current == Connection.Offline) return false
+        val original = graph.downloads.get(request.progressKey)?.stream?.takeIf { it.playable(graph.torrents.available) } ?: return false
+        val position = player.currentPosition.takeIf { it > 0 } ?: request.startPositionMs
+        start(request.copy(stream = original, startPositionMs = position, minPositionMs = 0))
+        return true
     }
 
     fun retry() {

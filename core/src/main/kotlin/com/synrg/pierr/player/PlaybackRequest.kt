@@ -23,6 +23,8 @@ data class PlaybackRequest(
     val still: String? = null,
     val stream: SavedStream,
     val startPositionMs: Long = 0,
+    /** Nothing plays before this (a download of only the rest of the video): seeks stop here. */
+    val minPositionMs: Long = 0,
 ) {
     val progressKey: String get() = ProgressEntry.key(type, tmdbId, season, episode)
     val stremioType: String get() = type.stremio

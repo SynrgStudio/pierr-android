@@ -9,6 +9,7 @@ import com.synrg.pierr.data.SettingsRepository
 import com.synrg.pierr.player.PlaybackRequest
 import com.synrg.pierr.stremio.AddonRepository
 import com.synrg.pierr.stremio.AddonStreams
+import com.synrg.pierr.stremio.SharedStream
 import com.synrg.pierr.stremio.StreamOption
 import com.synrg.pierr.stremio.StreamRules
 import com.synrg.pierr.tmdb.Metadata
@@ -37,6 +38,28 @@ class AutoDownloads(
             addons.streams(type.stremio, stremioId).collect { if (it is AddonStreams.Loaded) found += it.streams }
         }
         return StreamRules.pick(found, settings.current, torrents.available, previous)?.saved
+    }
+
+    /**
+     * "Download the rest": [entry] from a little before where it was left to the end (all of it when
+     * little was watched), with the source it was played with, or the rules' pick. False when there
+     * is no source. A download of it already there or under way stays as it is.
+     */
+    suspend fun downloadRest(entry: ProgressEntry): Boolean {
+        downloads.get(entry.key)?.let { if (it.status != DownloadStatus.Failed) return true }
+        val stremioId = entry.imdbId?.let { if (entry.season != null && entry.episode != null) "$it:${entry.season}:${entry.episode}" else it }
+        val stream = entry.lastStream?.takeIf { SharedStream.shareable(it) && it.playable(torrents.available) }
+            ?: stremioId?.let { bestStream(entry.type, it, null) }
+            ?: return false
+        val (fromFraction, fromMs) = restFrom(entry)
+        downloads.add(
+            DownloadItem(
+                id = entry.key, type = entry.type, tmdbId = entry.tmdbId, imdbId = entry.imdbId, season = entry.season, episode = entry.episode,
+                title = entry.title, episodeTitle = entry.episodeTitle, poster = entry.poster, backdrop = entry.backdrop, still = entry.still,
+                stream = stream, fromFraction = fromFraction, fromMs = fromMs,
+            ),
+        )
+        return true
     }
 
     data class SeasonResult(val queued: Int, val missing: Int)
@@ -88,7 +111,7 @@ class AutoDownloads(
                             watched.copy(
                                 id = key, season = next.season, episode = next.number, episodeTitle = next.name, still = next.stillPath,
                                 stream = stream, status = DownloadStatus.Queued, bytes = 0, total = 0, file = null, error = null,
-                                subtitles = emptyList(),
+                                subtitles = emptyList(), fromFraction = 0f, fromMs = 0,
                             ),
                         )
                     }
@@ -96,6 +119,28 @@ class AutoDownloads(
             }
             // An open file can be deleted on Android: the player keeps reading it until it closes.
             downloads.remove(watched.id)
+        }
+    }
+
+    companion object {
+        /**
+         * How far before the position the saved part starts, as a fraction of the file: the
+         * position's place in the file is a guess (the bitrate varies), so it is generous.
+         */
+        private const val REST_MARGIN = 0.07f
+
+        /** Below this, the whole video downloads: the part left out would be small. */
+        private const val REST_MIN = 0.1f
+
+        /**
+         * Where "download the rest" of [entry] starts in the file (0: the whole of it), and the
+         * earliest position that is safe to play then (half the margin before where it was left).
+         */
+        fun restFrom(entry: ProgressEntry): Pair<Float, Long> {
+            if (entry.durationMs <= 0 || entry.finished) return 0f to 0L
+            val from = entry.fraction - REST_MARGIN
+            if (from < REST_MIN) return 0f to 0L
+            return from to (entry.positionMs - (entry.durationMs * REST_MARGIN / 2).toLong()).coerceAtLeast(0)
         }
     }
 

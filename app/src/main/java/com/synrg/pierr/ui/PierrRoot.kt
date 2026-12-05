@@ -129,7 +129,9 @@ fun PierrRoot(links: MutableStateFlow<AppLink?>) {
      * without either (or watched elsewhere), the sources list.
      */
     fun resume(entry: ProgressEntry) {
+        // A download of only the rest of the video can't play from before where it starts.
         val local = graph.downloads.local(entry.key)
+            ?.takeIf { PlaybackRequest.resume(entry, it.stream).startPositionMs >= it.fromMs }
         val saved = entry.lastStream
         when {
             local != null -> play(local.playback(PlaybackRequest.resume(entry, local.stream).startPositionMs))

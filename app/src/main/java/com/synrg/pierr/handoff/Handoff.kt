@@ -22,6 +22,8 @@ import com.synrg.pierr.R
 import com.synrg.pierr.core.Strings
 import com.synrg.pierr.data.Img
 import com.synrg.pierr.data.ProgressEntry
+import com.synrg.pierr.downloads.DownloadService
+import com.synrg.pierr.downloads.DownloadStatus
 import com.synrg.pierr.episodes.EpisodeAlerts
 import com.synrg.pierr.graph
 import com.synrg.pierr.player.formatTime
@@ -77,6 +79,13 @@ object Handoff {
             .setContentText(label(entry))
             .setLargeIcon(image(context, entry))
             .setContentIntent(open)
+            .apply {
+                // Saves what is left to watch (from a little before where it was left) for later,
+                // without opening the app. Not when it is already downloaded or downloading.
+                if (graph.downloads.get(entry.key)?.let { it.status != DownloadStatus.Failed } != true) {
+                    addAction(R.drawable.ic_stat_pierr, Strings.get(R.string.downloads_rest_action), DownloadService.downloadRest(context, entry.key))
+                }
+            }
             .setAutoCancel(true)
             .setCategory(NotificationCompat.CATEGORY_RECOMMENDATION)
             .build()
