@@ -5,8 +5,8 @@
 [project]
 name = "Pierr for Android"
 short_name = "Pierr"
-version = "0.12.0"
-released = 2026-12-04
+version = "0.13.0"
+released = 2026-12-05
 license = "GPL-3.0-or-later"
 platforms = ["Android 10 or later"]
 abis = ["arm64-v8a (phones)", "x86_64 (emulators and Chromebooks)"]
@@ -113,6 +113,29 @@ unit = "tests"
 what = "JVM unit tests: Stremio's watched-marks format, the subtitle reader, intro learning, and playing on a TV (the phone's server and a DLNA conversation with a pretend TV)"
 source = "app/src/test at v0.8.0, counted"
 date = 2026-11-27
+
+# ---------------------------------------------------------------- behavior added in 0.13.0 (from the source)
+
+[facts.rest_margin_pct]
+value = 7
+unit = "% of the file"
+what = "\"Download the rest\" starts this far before the place where the video was left (the position's place in the file is a guess, since the bitrate varies)"
+source = "downloads/AutoDownloads.kt (REST_MARGIN) at v0.13.0"
+date = 2026-12-05
+
+[facts.rest_whole_below_pct]
+value = 10
+unit = "% of the file"
+what = "when the part \"Download the rest\" would leave out is less than this, the whole video downloads instead"
+source = "downloads/AutoDownloads.kt (REST_MIN) at v0.13.0"
+date = 2026-12-05
+
+[facts.rest_head_mb]
+value = 32
+unit = "MiB"
+what = "the beginning of the file a \"Download the rest\" also saves (its headers, the player needs them; 1% of the file when that is more)"
+source = "downloads/Downloads.kt (PART_HEAD) at v0.13.0"
+date = 2026-12-05
 
 # ---------------------------------------------------------------- behavior added in 0.12.0 (from the source)
 

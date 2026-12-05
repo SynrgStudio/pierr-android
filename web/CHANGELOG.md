@@ -1,5 +1,16 @@
 # Changes to Pierr for Android's corpus
 
+## 2026-12-05 (0.13.0)
+
+- For Pierr for Android 0.13.0.
+- `facts.toml`: version and date; new behavior facts `rest_margin_pct`, `rest_whole_below_pct`, `rest_head_mb`.
+- `downloads.md`: "Download the rest" (the handoff notification's button and Continue's menu): only from a little
+  before where it was left, the seek bar's floor, the online fallback, the sparse file.
+- `stremio.md`: the handoff notification's new button.
+- `rules.md`: rule 7 says 0.13.0.
+- APK sizes follow once the release is published.
+- No pictures of the button or the menu item yet.
+
 ## 2026-12-04 (0.12.0)
 
 - For Pierr for Android 0.12.0.

@@ -1,7 +1,7 @@
 ---
 title: Downloads
 status: stable
-updated: 2026-11-27
+updated: 2026-12-05
 ---
 
 Pictures: `streams.jpg` (the ⬇ button on a stream), `downloads.jpg`, `my-list.jpg`, `settings-automatic.jpg`
@@ -18,6 +18,25 @@ Pictures: `streams.jpg` (the ⬇ button on a stream), `downloads.jpg`, `my-list.
 - **Wi-Fi only** by default (Settings → Downloads).
 - **Offline:** a downloaded title plays from the phone with no connection; in a series, the next episode also plays
   from the downloads.
+
+## Download the rest
+
+Since 0.13.0, something half watched can be saved from where it was left, without the part already seen:
+
+- **From the notification:** the "Keep watching here?" notification (something left on another device, see
+  `stremio.md`) has a **Download the rest** button. It starts the download right away, without opening the app; the
+  usual progress notification follows. Tapping the notification itself still opens the player at that point.
+- **From Continue:** each title's menu has **Download the rest**, while it isn't downloaded or downloading.
+- **What is saved:** from `rest_margin_pct`% of the file before the place where it was left to the end, plus the
+  file's first `rest_head_mb` MiB (its headers, which the player needs). When less than `rest_whole_below_pct`% would
+  be left out, the whole video downloads. It uses the stream that was being watched (on the other device too), or
+  the best one by the automatic rules when there is none.
+- In Downloads it says where it starts ("From 1:02:00") and the size of what was actually saved.
+- **Playing it** starts where it was left and works offline. The seek bar doesn't go back before the saved part; if
+  the file still can't play from there, the player switches to the stream online at the same point.
+- **How:** the file keeps its full size with a hole in the middle that takes no space (a sparse file). Torrents
+  download only the pieces of the parts that are read; direct links use HTTP range requests and resume where they
+  stopped.
 
 ## A whole season
 
