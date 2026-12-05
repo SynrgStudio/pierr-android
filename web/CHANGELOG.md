@@ -1,5 +1,10 @@
 # Changes to Pierr for Android's corpus
 
+## 2026-12-05 (credits)
+
+- `rules.md`, rule 6: `streams-download-on.jpg` and `devices-received-notification.jpg` show Tears of Steel (its
+  artwork, or its title in the notification) and carry its credit. `settings-devices.jpg` shows neither movie.
+
 ## 2026-12-05 (0.14.0)
 
 - For Pierr for Android 0.14.0: "Download on another device".
