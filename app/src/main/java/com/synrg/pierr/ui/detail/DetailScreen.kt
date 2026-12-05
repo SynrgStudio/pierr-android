@@ -112,6 +112,7 @@ fun DetailScreen(
     val askNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
     val streams by vm.streams.collectAsStateWithLifecycle()
     val devices by context.graph.devices.others.collectAsStateWithLifecycle()
+    val signedIn = context.graph.settings.state.collectAsStateWithLifecycle().value.stremioAuthKey != null
     val listState = rememberLazyListState()
     val downloadingToast = stringResource(R.string.detail_downloading_toast)
     val lookingToast = stringResource(R.string.detail_season_looking)
@@ -242,6 +243,7 @@ fun DetailScreen(
             },
             devices = devices,
             onSend = { device, saved -> vm.sendDownload(device, ui.target, saved) },
+            askWhere = signedIn,
             onDismiss = vm::closeStreams,
             onCancelAuto = vm::cancelAuto,
             onPick = { saved ->

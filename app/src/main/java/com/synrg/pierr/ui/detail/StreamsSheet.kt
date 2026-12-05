@@ -20,6 +20,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
@@ -91,6 +92,8 @@ fun StreamsSheet(
     /** The account's other devices: with any, the download button asks where ("Download on…"). */
     devices: List<Device> = emptyList(),
     onSend: (Device, SavedStream) -> Unit = { _, _ -> },
+    /** Signed in: the button always asks, so a download never starts here without asking. */
+    askWhere: Boolean = false,
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = false)
     val torrentsReady = LocalContext.current.graph.torrents.available
@@ -178,6 +181,7 @@ fun StreamsSheet(
                                 onDownload = if (enabled) ({ onDownload(option.saved) }) else null,
                                 devices = if (option.kind == StreamKind.External) emptyList() else devices,
                                 onSend = { device -> onSend(device, option.saved) },
+                                askWhere = askWhere,
                             )
                         }
                     }
@@ -305,6 +309,7 @@ private fun StreamCard(
     onDownload: (() -> Unit)?,
     devices: List<Device> = emptyList(),
     onSend: (Device) -> Unit = {},
+    askWhere: Boolean = false,
 ) {
     val source = remember { MutableInteractionSource() }
     Row(
@@ -367,7 +372,7 @@ private fun StreamCard(
                     HIcons.Download, stringResource(R.string.streams_download),
                     tint = PierrColors.TextDim,
                     modifier = Modifier.padding(start = 4.dp).size(40.dp).clip(RoundedCornerShape(20.dp))
-                        .clickable { if (devices.isEmpty()) onDownload?.invoke() else menu = true }
+                        .clickable { if (!askWhere && devices.isEmpty()) onDownload?.invoke() else menu = true }
                         .padding(9.dp),
                 )
                 DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, containerColor = PierrColors.SurfaceHigh) {
@@ -381,6 +386,14 @@ private fun StreamCard(
                             text = { Text(stringResource(R.string.devices_this_one)) },
                             leadingIcon = { Icon(HIcons.Phone, null, modifier = Modifier.size(20.dp)) },
                             onClick = { menu = false; onDownload() },
+                        )
+                    }
+                    // No other devices yet: how they show up, instead of downloading without asking.
+                    if (devices.isEmpty()) {
+                        Text(
+                            stringResource(R.string.devices_none_yet),
+                            style = MaterialTheme.typography.bodySmall, color = PierrColors.TextFaint,
+                            modifier = Modifier.widthIn(max = 260.dp).padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 10.dp),
                         )
                     }
                     devices.forEach { device ->
