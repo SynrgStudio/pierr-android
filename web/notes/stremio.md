@@ -4,7 +4,8 @@ status: stable
 updated: 2026-11-26
 ---
 
-Pictures: `home.jpg` (the sign-in card), `settings-account-addons.jpg`.
+Pictures: `home.jpg` (the sign-in card), `settings-account-addons.jpg`, `home-handoff.jpg` (the "Pick up where you
+left off" card), `handoff-notification.jpg` (the "Keep watching here?" notification with Download the rest).
 
 ## Signing in
 

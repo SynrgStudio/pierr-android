@@ -32,9 +32,11 @@ These rules come before everything else in this corpus.
 
 6. **Credits that must appear with the pictures.**
    - Pictures with Tears of Steel (`player*.jpg`, `streams.jpg`, `pip.jpg`, `continue.jpg`, `downloads.jpg`,
-     `spanish-continue.jpg`, `cast-*.jpg`, `widget.jpg`, `stats.jpg`, `portuguese-home.jpg`): "Tears of Steel
-     (CC BY 3.0) Blender Foundation | mango.blender.org".
-   - Pictures with Sintel (`widget.jpg`, `portuguese-home.jpg`): "Sintel (CC BY 3.0) Blender Foundation |
+     `spanish-continue.jpg`, `cast-*.jpg`, `widget.jpg`, `stats.jpg`, `portuguese-home.jpg`,
+     `home-handoff.jpg`, `handoff-notification.jpg`, `continue-download-rest.jpg`, `downloads-rest.jpg`): "Tears of
+     Steel (CC BY 3.0) Blender Foundation | mango.blender.org".
+   - Pictures with Sintel (`widget.jpg`, `portuguese-home.jpg`, `continue-download-rest.jpg`,
+     `streams-live-seeds.jpg`, `streams-try-another.jpg`): "Sintel (CC BY 3.0) Blender Foundation |
      durian.blender.org".
    - Posters, artwork and metadata come from TMDB: the page carries "This product uses the TMDB API but is not
      endorsed or certified by TMDB."

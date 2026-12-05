@@ -574,3 +574,37 @@ what = "the Continue watching widget on the home screen"
 [media.portuguese_home]
 file = "portuguese-home.jpg"
 what = "Home with the interface and the metadata in Brazilian Portuguese"
+
+# Screenshots of 0.13.1 (a debug build of it) on the same emulator, 2026-12-05, same conditions: no Stremio account,
+# the "Open Movies" addon with Tears of Steel and Sintel. Without an account the background check can't run, so the
+# "Keep watching here?" notification was posted by the app's own code for a Continue watching entry marked as left on
+# another device. The two Sintel torrents are the addon's test entries (WebTorrent's public Sintel sample, and one
+# nobody shares, listed with 20 seeds), not real releases.
+
+[media.home_handoff]
+file = "home-handoff.jpg"
+what = "Home's \"Pick up where you left off\" card (Tears of Steel · 6:41, on another device) with Keep watching and Not now (0.11.0)"
+
+[media.handoff_notification]
+file = "handoff-notification.jpg"
+what = "the \"Keep watching here?\" notification (Tears of Steel · 6:41) with its Download the rest button, in the expanded shade (0.13.0)"
+
+[media.continue_download_rest]
+file = "continue-download-rest.jpg"
+what = "Continue watching with a title's menu open: Open details, Download the rest, Mark as watched, Remove (0.13.0)"
+
+[media.downloads_rest]
+file = "downloads-rest.jpg"
+what = "Downloads with the rest of a movie saved: \"From 6:15 · Downloaded · 217.9 MB\" (0.13.0)"
+
+[media.streams_live_seeds]
+file = "streams-live-seeds.jpg"
+what = "the stream sheet with live seed counts next to the addon's: \"35 → 299 seeds\" and \"20 → 0 seeds\" (0.12.0)"
+
+[media.streams_try_another]
+file = "streams-try-another.jpg"
+what = "the player after 20 s without a peer: \"Nobody seems to be sharing this\", with Keep waiting and Try another stream (0.12.0, landscape)"
+
+[media.settings_alerts_wifi]
+file = "settings-alerts-wifi.jpg"
+what = "Settings: Download on Wi-Fi only, and the alerts' Check only on Wi-Fi (off) with its note (0.13.1)"

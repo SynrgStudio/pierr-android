@@ -4,7 +4,8 @@ status: stable
 updated: 2026-11-27
 ---
 
-Pictures: `continue.jpg`, `continue-coming-soon.jpg`, `spanish-continue.jpg`, `widget.jpg`.
+Pictures: `continue.jpg`, `continue-coming-soon.jpg`, `spanish-continue.jpg`, `widget.jpg`, `continue-download-rest.jpg`
+(a title's menu with Download the rest), `settings-alerts-wifi.jpg` (Check only on Wi-Fi).
 
 ## The Continue tab
 

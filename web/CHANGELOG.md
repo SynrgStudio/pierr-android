@@ -1,5 +1,15 @@
 # Changes to Pierr for Android's corpus
 
+## 2026-12-05 (pictures)
+
+- New pictures of 0.12.0 to 0.13.1 (same emulator and conditions as the others, no account; see the note above them
+  in `facts.toml`): `home-handoff.jpg`, `handoff-notification.jpg`, `continue-download-rest.jpg`,
+  `downloads-rest.jpg`, `streams-live-seeds.jpg`, `streams-try-another.jpg` (landscape), `settings-alerts-wifi.jpg`.
+- `facts.toml`: their `media` entries. The notification was posted by the app's own code for an entry marked as left
+  on another device, since the background check needs an account.
+- `stremio.md`, `downloads.md`, `streams.md`, `continue-and-alerts.md`: the pictures in their "Pictures" lines.
+- `rules.md`: rule 6 credits Tears of Steel and Sintel in the new pictures.
+
 ## 2026-12-05 (0.13.1)
 
 - For Pierr for Android 0.13.1.

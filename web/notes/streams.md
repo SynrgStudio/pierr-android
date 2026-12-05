@@ -4,7 +4,8 @@ status: stable
 updated: 2026-11-27
 ---
 
-Pictures: `streams.jpg`, `settings-automatic.jpg` (the limits for automatic choices).
+Pictures: `streams.jpg`, `settings-automatic.jpg` (the limits for automatic choices), `streams-live-seeds.jpg` (live
+seed counts), `streams-try-another.jpg` (the "Try another stream" card).
 
 ## Where streams come from
 
