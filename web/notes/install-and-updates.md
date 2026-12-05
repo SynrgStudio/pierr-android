@@ -18,7 +18,7 @@ Picture: `settings-metadata-updates.jpg` (the Updates section).
 ## Updating from inside the app
 
 1. On start (and from Settings → Updates → Check now) the app asks GitHub for the latest release.
-2. If it is newer, a card on Home says so; "Update" downloads the APK for the phone's architecture, with progress.
+2. If it is newer, a card on Home says so, with the release notes in short (each item's bold lead, up to three); "Update" downloads the APK for the phone's architecture, with progress.
 3. The file's SHA-256 is checked against the digest GitHub publishes for that asset. A file that doesn't match is
    discarded ("The download arrived damaged; try again") and never installed.
 4. Android's PackageInstaller installs it over the current version: progress, list, settings and downloads stay.

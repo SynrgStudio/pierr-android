@@ -1,5 +1,11 @@
 # Changes to Pierr for Android's corpus
 
+## 2026-12-05 (0.13.2)
+
+- For Pierr for Android 0.13.2, a fix release: the update card's short notes no longer list headings ("### New").
+- `facts.toml`: version; APK sizes of the published release (21.0 and 22.8 MB, the same bytes as 0.13.1).
+- `install-and-updates.md`: the update card shows the notes in short. `rules.md`: rule 7 says 0.13.2.
+
 ## 2026-12-05 (pictures)
 
 - New pictures of 0.12.0 to 0.13.1 (same emulator and conditions as the others, no account; see the note above them
