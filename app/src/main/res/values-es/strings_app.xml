@@ -117,6 +117,8 @@
     <string name="settings_alerts_title">Avisos</string>
     <string name="settings_alerts_subtitle">Cuando sale un episodio de una serie de tu lista o que estás viendo. También aparecen en Continuar.</string>
     <string name="settings_alerts_toggle">Avisarme de episodios nuevos</string>
+    <string name="settings_alerts_wifi_only">Revisar solo con Wi-Fi</string>
+    <string name="settings_alerts_wifi_only_hint">Cada revisión usa unos pocos KB de datos. Solo con Wi-Fi, los avisos esperan a que te conectes.</string>
     <string name="settings_alerts_blocked">Android tiene bloqueados los avisos de Pierr.</string>
     <string name="settings_alerts_allow">Permitir avisos</string>
 
@@ -211,5 +213,5 @@
     <string name="handoff_channel_description">Cuando dejás algo a medias en otro dispositivo con la misma cuenta de Stremio</string>
     <string name="handoff_notification_title">¿Seguís viendo acá?</string>
     <string name="settings_handoff_toggle">Avisarme cuando puedo seguir viendo acá</string>
-    <string name="settings_handoff_note">Cuando dejás algo a medias en otro dispositivo con la misma cuenta de Stremio (Pierr en la compu, Stremio). Se revisa cada 15 minutos con Wi-Fi.</string>
+    <string name="settings_handoff_note">Cuando dejás algo a medias en otro dispositivo con la misma cuenta de Stremio (Pierr en la compu, Stremio). Se revisa cada 15 minutos más o menos.</string>
 </resources>

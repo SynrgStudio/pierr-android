@@ -278,16 +278,25 @@ fun SettingsScreen(bottomPadding: Dp) {
             ToggleRow(stringResource(R.string.settings_alerts_toggle), settings.episodeAlerts) { on ->
                 graph.settings.update { it.copy(episodeAlerts = on) }
                 if (on) graph.episodes.seed()
-                EpisodeCheckJob.schedule(context, on)
+                EpisodeCheckJob.schedule(context, on, settings.alertsWifiOnly)
                 if (on && !permitted) requestPermission()
             }
             if (settings.stremioAuthKey != null) {
                 ToggleRow(stringResource(R.string.settings_handoff_toggle), settings.handoffAlerts) { on ->
                     graph.settings.update { it.copy(handoffAlerts = on) }
-                    HandoffCheckJob.schedule(context, on)
+                    HandoffCheckJob.schedule(context, on, settings.alertsWifiOnly)
                     if (on && !permitted) requestPermission()
                 }
                 Text(stringResource(R.string.settings_handoff_note), style = MaterialTheme.typography.bodySmall, color = PierrColors.TextDim)
+            }
+            if (settings.episodeAlerts || (settings.handoffAlerts && settings.stremioAuthKey != null)) {
+                Spacer(Modifier.height(10.dp))
+                ToggleRow(stringResource(R.string.settings_alerts_wifi_only), settings.alertsWifiOnly) { on ->
+                    graph.settings.update { it.copy(alertsWifiOnly = on) }
+                    EpisodeCheckJob.schedule(context, settings.episodeAlerts, on)
+                    HandoffCheckJob.schedule(context, settings.handoffAlerts && settings.stremioAuthKey != null, on)
+                }
+                Text(stringResource(R.string.settings_alerts_wifi_only_hint), style = MaterialTheme.typography.bodySmall, color = PierrColors.TextFaint)
             }
             if ((settings.episodeAlerts || (settings.handoffAlerts && settings.stremioAuthKey != null)) && !permitted) {
                 Spacer(Modifier.height(8.dp))

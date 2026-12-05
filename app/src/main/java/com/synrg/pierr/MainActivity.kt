@@ -68,8 +68,8 @@ class MainActivity : ComponentActivity() {
         graph.downloads.resumePending()
         val settings = graph.settings.current
         if (settings.episodeAlerts) graph.episodes.seed()
-        EpisodeCheckJob.schedule(this, settings.episodeAlerts)
-        HandoffCheckJob.schedule(this, settings.handoffAlerts && settings.stremioAuthKey != null)
+        EpisodeCheckJob.schedule(this, settings.episodeAlerts, settings.alertsWifiOnly)
+        HandoffCheckJob.schedule(this, settings.handoffAlerts && settings.stremioAuthKey != null, settings.alertsWifiOnly)
         // Asked once, and only when there is something to be told about.
         if (Build.VERSION.SDK_INT >= 33 && settings.episodeAlerts && !settings.notificationPromptShown && !EpisodeAlerts.permitted(this)) {
             lifecycleScope.launch {

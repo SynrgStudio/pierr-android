@@ -80,6 +80,8 @@ data class Settings(
     val askOnMobileData: Boolean = true,
     /** Notify when a followed series has a new episode. */
     val episodeAlerts: Boolean = true,
+    /** The background checks for alerts (new episodes, handoffs) wait for Wi-Fi (or another unmetered network). */
+    val alertsWifiOnly: Boolean = false,
     /** Android's notification permission was already asked for once. */
     val notificationPromptShown: Boolean = false,
     /** Downloads wait for Wi-Fi (or another unmetered network). */

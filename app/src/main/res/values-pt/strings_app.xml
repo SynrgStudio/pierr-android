@@ -119,6 +119,8 @@
     <string name="settings_alerts_title">Notificações</string>
     <string name="settings_alerts_subtitle">Quando sai um episódio novo de uma série da sua lista ou que você está assistindo. Também aparecem em Continuar.</string>
     <string name="settings_alerts_toggle">Avisar sobre novos episódios</string>
+    <string name="settings_alerts_wifi_only">Verificar só no Wi-Fi</string>
+    <string name="settings_alerts_wifi_only_hint">Cada verificação usa poucos KB de dados. Só no Wi-Fi, os avisos esperam você se conectar.</string>
     <string name="settings_alerts_blocked">O Android está bloqueando as notificações do Pierr.</string>
     <string name="settings_alerts_allow">Permitir notificações</string>
 
@@ -216,5 +218,5 @@
     <string name="handoff_channel_description">Quando você para algo em outro dispositivo com a mesma conta do Stremio</string>
     <string name="handoff_notification_title">Continuar assistindo aqui?</string>
     <string name="settings_handoff_toggle">Avisar quando eu puder continuar aqui</string>
-    <string name="settings_handoff_note">Quando você para algo em outro dispositivo com a mesma conta do Stremio (Pierr no computador, Stremio). Verificado a cada 15 minutos no Wi-Fi.</string>
+    <string name="settings_handoff_note">Quando você para algo em outro dispositivo com a mesma conta do Stremio (Pierr no computador, Stremio). Verificado mais ou menos a cada 15 minutos.</string>
 </resources>

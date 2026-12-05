@@ -4,11 +4,8 @@ import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
-import android.app.job.JobInfo
 import android.app.job.JobParameters
-import android.app.job.JobScheduler
 import android.app.job.JobService
-import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -24,6 +21,7 @@ import coil3.toBitmap
 import com.synrg.pierr.MainActivity
 import com.synrg.pierr.R
 import com.synrg.pierr.core.Strings
+import com.synrg.pierr.core.schedulePeriodicCheck
 import com.synrg.pierr.data.Img
 import com.synrg.pierr.graph
 import kotlinx.coroutines.Job
@@ -97,7 +95,7 @@ object EpisodeAlerts {
     }
 }
 
-/** The background check: every few hours, with any network, also after a reboot. */
+/** The background check: every few hours, also after a reboot; with any network, or only on Wi-Fi with "Check only on Wi-Fi". */
 class EpisodeCheckJob : JobService() {
     private var work: Job? = null
 
@@ -120,21 +118,7 @@ class EpisodeCheckJob : JobService() {
         private const val ID = 4201
         private const val PERIOD_MS = 6 * 3600_000L
 
-        fun schedule(context: Context, enabled: Boolean) {
-            val scheduler = context.getSystemService(JobScheduler::class.java)
-            if (!enabled) {
-                scheduler.cancel(ID)
-                return
-            }
-            // A job saved while the app was Harbor names a service that no longer exists: replace it.
-            if (scheduler.getPendingJob(ID)?.service?.className == EpisodeCheckJob::class.java.name) return
-            scheduler.schedule(
-                JobInfo.Builder(ID, ComponentName(context, EpisodeCheckJob::class.java))
-                    .setPeriodic(PERIOD_MS, 3600_000L)
-                    .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
-                    .setPersisted(true)
-                    .build(),
-            )
-        }
+        fun schedule(context: Context, enabled: Boolean, wifiOnly: Boolean) =
+            schedulePeriodicCheck(context, ID, EpisodeCheckJob::class.java, enabled, wifiOnly, PERIOD_MS, 3600_000L)
     }
 }

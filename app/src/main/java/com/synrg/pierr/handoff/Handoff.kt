@@ -3,11 +3,8 @@ package com.synrg.pierr.handoff
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
-import android.app.job.JobInfo
 import android.app.job.JobParameters
-import android.app.job.JobScheduler
 import android.app.job.JobService
-import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
@@ -20,6 +17,7 @@ import coil3.toBitmap
 import com.synrg.pierr.MainActivity
 import com.synrg.pierr.R
 import com.synrg.pierr.core.Strings
+import com.synrg.pierr.core.schedulePeriodicCheck
 import com.synrg.pierr.data.Img
 import com.synrg.pierr.data.ProgressEntry
 import com.synrg.pierr.downloads.DownloadService
@@ -109,8 +107,9 @@ object Handoff {
 }
 
 /**
- * The background check for handoffs: every 15 minutes on Wi-Fi (or any unmetered network), while
- * signed in. It asks Stremio when the library last changed and only pulls it when something did.
+ * The background check for handoffs: every 15 minutes while signed in, with any network, or only on
+ * Wi-Fi (or another unmetered network) with "Check only on Wi-Fi". It asks Stremio when the library
+ * last changed and only pulls it when something did.
  */
 class HandoffCheckJob : JobService() {
     private var work: Job? = null
@@ -133,20 +132,7 @@ class HandoffCheckJob : JobService() {
         private const val ID = 4202
         private const val PERIOD_MS = 15 * 60_000L
 
-        fun schedule(context: Context, enabled: Boolean) {
-            val scheduler = context.getSystemService(JobScheduler::class.java)
-            if (!enabled) {
-                scheduler.cancel(ID)
-                return
-            }
-            if (scheduler.getPendingJob(ID)?.service?.className == HandoffCheckJob::class.java.name) return
-            scheduler.schedule(
-                JobInfo.Builder(ID, ComponentName(context, HandoffCheckJob::class.java))
-                    .setPeriodic(PERIOD_MS, 5 * 60_000L)
-                    .setRequiredNetworkType(JobInfo.NETWORK_TYPE_UNMETERED)
-                    .setPersisted(true)
-                    .build(),
-            )
-        }
+        fun schedule(context: Context, enabled: Boolean, wifiOnly: Boolean) =
+            schedulePeriodicCheck(context, ID, HandoffCheckJob::class.java, enabled, wifiOnly, PERIOD_MS, 5 * 60_000L)
     }
 }
