@@ -20,6 +20,7 @@ import com.synrg.pierr.core.Strings
 import com.synrg.pierr.core.schedulePeriodicCheck
 import com.synrg.pierr.data.Img
 import com.synrg.pierr.data.ProgressEntry
+import com.synrg.pierr.data.Settings
 import com.synrg.pierr.downloads.DownloadService
 import com.synrg.pierr.downloads.DownloadStatus
 import com.synrg.pierr.episodes.EpisodeAlerts
@@ -107,9 +108,10 @@ object Handoff {
 }
 
 /**
- * The background check for handoffs: every 15 minutes while signed in, with any network, or only on
- * Wi-Fi (or another unmetered network) with "Check only on Wi-Fi". It asks Stremio when the library
- * last changed and only pulls it when something did.
+ * The background check of the Stremio account, for handoffs and for downloads sent from another
+ * device (the pull queues them, stremio/Devices.kt): every 15 minutes while signed in, with any
+ * network, or only on Wi-Fi (or another unmetered network) with "Check only on Wi-Fi". It asks
+ * Stremio when the library last changed and only pulls it when something did.
  */
 class HandoffCheckJob : JobService() {
     private var work: Job? = null
@@ -132,7 +134,11 @@ class HandoffCheckJob : JobService() {
         private const val ID = 4202
         private const val PERIOD_MS = 15 * 60_000L
 
-        fun schedule(context: Context, enabled: Boolean, wifiOnly: Boolean) =
-            schedulePeriodicCheck(context, ID, HandoffCheckJob::class.java, enabled, wifiOnly, PERIOD_MS, 5 * 60_000L)
+        /** Runs while signed in and something wants it: handoff alerts, or downloads from other devices. */
+        fun schedule(context: Context, settings: Settings) = schedulePeriodicCheck(
+            context, ID, HandoffCheckJob::class.java,
+            enabled = settings.stremioAuthKey != null && (settings.handoffAlerts || settings.receiveDownloads),
+            wifiOnly = settings.alertsWifiOnly, periodMs = PERIOD_MS, flexMs = 5 * 60_000L,
+        )
     }
 }

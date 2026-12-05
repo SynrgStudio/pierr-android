@@ -75,6 +75,9 @@ class Backup(
                     addons = current.addons + saved.addons.filter { a -> current.addons.none { it.id == a.id } },
                     addonsSeeded = true,
                     notificationPromptShown = current.notificationPromptShown,
+                    // This device stays itself (another one's backup must not take its place in the account).
+                    deviceId = current.deviceId,
+                    deviceName = current.deviceName,
                     dismissedUpdate = current.dismissedUpdate,
                 )
             }

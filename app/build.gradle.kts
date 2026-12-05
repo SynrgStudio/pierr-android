@@ -27,8 +27,8 @@ android {
         minSdk = 29
         targetSdk = 36
         // -Ppierr.versionCode/-Ppierr.versionName build an "older" copy to test the in-app updater.
-        versionCode = providers.gradleProperty("pierr.versionCode").orNull?.toInt() ?: 20
-        versionName = providers.gradleProperty("pierr.versionName").orNull ?: "0.13.2"
+        versionCode = providers.gradleProperty("pierr.versionCode").orNull?.toInt() ?: 21
+        versionName = providers.gradleProperty("pierr.versionName").orNull ?: "0.14.0"
         // In-app updates from GitHub Releases; a store build (F-Droid) would turn this off.
         buildConfigField("boolean", "SELF_UPDATE", "true")
     }

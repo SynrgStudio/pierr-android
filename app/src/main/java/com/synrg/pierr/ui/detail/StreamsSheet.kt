@@ -25,6 +25,8 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -57,6 +59,7 @@ import com.synrg.pierr.data.SavedStream
 import com.synrg.pierr.downloads.DownloadItem
 import com.synrg.pierr.graph
 import com.synrg.pierr.stremio.AddonStreams
+import com.synrg.pierr.stremio.Device
 import com.synrg.pierr.stremio.Quality
 import com.synrg.pierr.stremio.StreamKind
 import com.synrg.pierr.stremio.StreamOption
@@ -85,6 +88,9 @@ fun StreamsSheet(
     onDismiss: () -> Unit,
     onCancelAuto: () -> Unit,
     onPick: (SavedStream) -> Unit,
+    /** The account's other devices: with any, the download button asks where ("Download on…"). */
+    devices: List<Device> = emptyList(),
+    onSend: (Device, SavedStream) -> Unit = { _, _ -> },
 ) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = false)
     val torrentsReady = LocalContext.current.graph.torrents.available
@@ -168,7 +174,10 @@ fun StreamsSheet(
                             val enabled = option.kind == StreamKind.Direct || (option.kind == StreamKind.Torrent && torrentsReady)
                             StreamCard(
                                 option, live = option.saved.infoHash?.let { ui.swarms[it] }, enabled = enabled, onClick = { onPick(option.saved) },
+                                // Here needs the torrent engine; another device only needs a source it can use.
                                 onDownload = if (enabled) ({ onDownload(option.saved) }) else null,
+                                devices = if (option.kind == StreamKind.External) emptyList() else devices,
+                                onSend = { device -> onSend(device, option.saved) },
                             )
                         }
                     }
@@ -288,7 +297,15 @@ private fun QualityBadge(quality: Quality) {
 }
 
 @Composable
-private fun StreamCard(option: StreamOption, live: Swarm?, enabled: Boolean, onClick: () -> Unit, onDownload: (() -> Unit)?) {
+private fun StreamCard(
+    option: StreamOption,
+    live: Swarm?,
+    enabled: Boolean,
+    onClick: () -> Unit,
+    onDownload: (() -> Unit)?,
+    devices: List<Device> = emptyList(),
+    onSend: (Device) -> Unit = {},
+) {
     val source = remember { MutableInteractionSource() }
     Row(
         Modifier
@@ -343,12 +360,38 @@ private fun StreamCard(option: StreamOption, live: Swarm?, enabled: Boolean, onC
                 Text(meta, style = MaterialTheme.typography.bodySmall, color = PierrColors.TextDim, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
-        if (onDownload != null) {
-            Icon(
-                HIcons.Download, stringResource(R.string.streams_download),
-                tint = PierrColors.TextDim,
-                modifier = Modifier.padding(start = 4.dp).size(40.dp).clip(RoundedCornerShape(20.dp)).clickable(onClick = onDownload).padding(9.dp),
-            )
+        if (onDownload != null || devices.isNotEmpty()) {
+            var menu by remember { mutableStateOf(false) }
+            Box {
+                Icon(
+                    HIcons.Download, stringResource(R.string.streams_download),
+                    tint = PierrColors.TextDim,
+                    modifier = Modifier.padding(start = 4.dp).size(40.dp).clip(RoundedCornerShape(20.dp))
+                        .clickable { if (devices.isEmpty()) onDownload?.invoke() else menu = true }
+                        .padding(9.dp),
+                )
+                DropdownMenu(expanded = menu, onDismissRequest = { menu = false }, containerColor = PierrColors.SurfaceHigh) {
+                    Text(
+                        stringResource(R.string.devices_download_on),
+                        style = MaterialTheme.typography.labelMedium, color = PierrColors.TextFaint,
+                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
+                    )
+                    if (onDownload != null) {
+                        DropdownMenuItem(
+                            text = { Text(stringResource(R.string.devices_this_one)) },
+                            leadingIcon = { Icon(HIcons.Phone, null, modifier = Modifier.size(20.dp)) },
+                            onClick = { menu = false; onDownload() },
+                        )
+                    }
+                    devices.forEach { device ->
+                        DropdownMenuItem(
+                            text = { Text(device.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                            leadingIcon = { Icon(if (device.computer) HIcons.Computer else HIcons.Phone, null, modifier = Modifier.size(20.dp)) },
+                            onClick = { menu = false; onSend(device) },
+                        )
+                    }
+                }
+            }
         }
     }
 }

@@ -15,6 +15,7 @@ import com.synrg.pierr.data.SavedStream
 import com.synrg.pierr.downloads.DownloadItem
 import com.synrg.pierr.player.PlaybackRequest
 import com.synrg.pierr.stremio.AddonStreams
+import com.synrg.pierr.stremio.Device
 import com.synrg.pierr.stremio.MarkTitle
 import com.synrg.pierr.stremio.MarkVideo
 import com.synrg.pierr.stremio.StreamOption
@@ -124,15 +125,26 @@ class DetailViewModel(
         .stateIn(viewModelScope, SharingStarted.Eagerly, emptyMap())
 
     fun download(target: StreamTarget, saved: SavedStream) {
-        val details = _state.value.details ?: return
-        graph.downloads.add(
-            DownloadItem(
-                id = ProgressEntry.key(type, id, target.season, target.episode),
-                type = type, tmdbId = id, imdbId = details.imdbId, season = target.season, episode = target.episode,
-                title = details.item.title, episodeTitle = target.episodeTitle,
-                poster = details.item.posterPath, backdrop = details.item.backdropPath, still = target.still,
-                stream = saved,
-            ),
+        graph.downloads.add(downloadItem(target, saved) ?: return)
+    }
+
+    /** "Download on…" another device of the account: it starts there on its next look at the account. */
+    fun sendDownload(device: Device, target: StreamTarget, saved: SavedStream) {
+        val item = downloadItem(target, saved) ?: return
+        graph.scope.launch {
+            val sent = runCatching { graph.devices.send(device, item) }.isSuccess
+            _messages.trySend(Strings.get(if (sent) R.string.devices_sent else R.string.devices_send_failed, device.name))
+        }
+    }
+
+    private fun downloadItem(target: StreamTarget, saved: SavedStream): DownloadItem? {
+        val details = _state.value.details ?: return null
+        return DownloadItem(
+            id = ProgressEntry.key(type, id, target.season, target.episode),
+            type = type, tmdbId = id, imdbId = details.imdbId, season = target.season, episode = target.episode,
+            title = details.item.title, episodeTitle = target.episodeTitle,
+            poster = details.item.posterPath, backdrop = details.item.backdropPath, still = target.still,
+            stream = saved,
         )
     }
 

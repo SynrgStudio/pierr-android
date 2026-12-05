@@ -51,6 +51,8 @@ class StremioSync(
     private val watchlist: WatchlistRepository,
     private val meta: Metadata,
     private val scope: CoroutineScope,
+    /** "Download on…": each pull also reads the account's devices and the downloads sent here. */
+    private val devices: () -> Devices? = { null },
 ) {
     data class Result(val continueWatching: Int, val added: Int)
 
@@ -148,6 +150,9 @@ class StremioSync(
             libraryEntry(r?.raw, imdb, e.item.type, e.item.title, e.item.posterPath, inLibrary = true)
         }
         account.libraryPut(toPush)
+
+        // 5. The account's devices, and downloads sent to this one.
+        runCatching { devices()?.onLibrary(raw) }
 
         Result(merged.get(), added.get())
     }

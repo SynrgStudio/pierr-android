@@ -79,6 +79,7 @@ import android.widget.Toast
 import com.synrg.pierr.downloads.DownloadItem
 import com.synrg.pierr.downloads.DownloadStatus
 import com.synrg.pierr.episodes.EpisodeAlerts
+import com.synrg.pierr.graph
 import com.synrg.pierr.player.PlaybackRequest
 import com.synrg.pierr.ui.components.GlassButton
 import com.synrg.pierr.ui.components.MessageBlock
@@ -110,6 +111,7 @@ fun DetailScreen(
     val context = LocalContext.current
     val askNotifications = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
     val streams by vm.streams.collectAsStateWithLifecycle()
+    val devices by context.graph.devices.others.collectAsStateWithLifecycle()
     val listState = rememberLazyListState()
     val downloadingToast = stringResource(R.string.detail_downloading_toast)
     val lookingToast = stringResource(R.string.detail_season_looking)
@@ -238,6 +240,8 @@ fun DetailScreen(
                 vm.download(ui.target, saved)
                 Toast.makeText(context, downloadingToast, Toast.LENGTH_SHORT).show()
             },
+            devices = devices,
+            onSend = { device, saved -> vm.sendDownload(device, ui.target, saved) },
             onDismiss = vm::closeStreams,
             onCancelAuto = vm::cancelAuto,
             onPick = { saved ->

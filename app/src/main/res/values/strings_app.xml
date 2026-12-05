@@ -232,6 +232,9 @@
     <string name="handoff_channel">Keep watching here</string>
     <string name="handoff_channel_description">When you stop something on another device with the same Stremio account</string>
     <string name="handoff_notification_title">Keep watching here?</string>
+    <string name="settings_receive_downloads">Take downloads from your other devices</string>
+    <string name="settings_receive_downloads_hint">Pierr on your computer or another phone with this account can send a download here from its sources list (\"Download on…\"). It starts within a minute with Pierr open, or at the next check (about every 15 minutes).</string>
+    <string name="settings_device_name">This device\'s name</string>
     <string name="settings_handoff_toggle">Tell me when I can keep watching here</string>
     <string name="settings_handoff_note">When you stop something on another device with the same Stremio account (Pierr on the computer, Stremio). Checked about every 15 minutes.</string>
 </resources>

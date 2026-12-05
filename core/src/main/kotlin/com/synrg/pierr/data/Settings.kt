@@ -54,6 +54,12 @@ data class Settings(
     val libraryChangeSeen: Long = 0,
     /** The handoff already notified ("<key>@<updatedAt>"), so each one is announced once. */
     val handoffNotified: String? = null,
+    /** This install among the account's devices ("Download on…", stremio/Devices.kt); made on first use. */
+    val deviceId: String = "",
+    /** The name the account's other devices show for this one; "" is the phone's own name. */
+    val deviceName: String = "",
+    /** Downloads sent from the account's other devices start here. */
+    val receiveDownloads: Boolean = true,
     /** The Home card about Pierr for Windows was opened or dismissed: it doesn't come back. */
     val windowsPromptDone: Boolean = false,
     /** Look for new versions on GitHub when the app opens. */

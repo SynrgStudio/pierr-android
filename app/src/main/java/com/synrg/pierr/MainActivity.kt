@@ -13,7 +13,10 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.enableEdgeToEdge
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
+import kotlinx.coroutines.delay
 import com.synrg.pierr.core.AppLink
 import com.synrg.pierr.data.MediaType
 import com.synrg.pierr.data.SavedStream
@@ -58,6 +61,16 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent { PierrTheme { PierrRoot(links) } }
         if (savedInstanceState == null) handleIntent(intent)
+        // With the app on screen, the account is looked at every minute (datastoreMeta, a few bytes,
+        // pulls only on a change): a download sent from another device starts within a minute.
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) {
+                while (true) {
+                    delay(60_000)
+                    runCatching { graph.sync.pullIfChanged() }
+                }
+            }
+        }
     }
 
     override fun onStart() {
@@ -69,7 +82,7 @@ class MainActivity : ComponentActivity() {
         val settings = graph.settings.current
         if (settings.episodeAlerts) graph.episodes.seed()
         EpisodeCheckJob.schedule(this, settings.episodeAlerts, settings.alertsWifiOnly)
-        HandoffCheckJob.schedule(this, settings.handoffAlerts && settings.stremioAuthKey != null, settings.alertsWifiOnly)
+        HandoffCheckJob.schedule(this, settings)
         // Asked once, and only when there is something to be told about.
         if (Build.VERSION.SDK_INT >= 33 && settings.episodeAlerts && !settings.notificationPromptShown && !EpisodeAlerts.permitted(this)) {
             lifecycleScope.launch {

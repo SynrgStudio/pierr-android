@@ -126,6 +126,23 @@ fun SettingsScreen(bottomPadding: Dp) {
                     }, modifier = Modifier.weight(1f))
                     GlassButton(stringResource(R.string.settings_sign_out), null, onClick = { graph.stremio.logout() })
                 }
+                // "Download on…": how this phone shows up on the account's other devices.
+                Spacer(Modifier.height(14.dp))
+                ToggleRow(stringResource(R.string.settings_receive_downloads), settings.receiveDownloads) { on ->
+                    graph.settings.update { it.copy(receiveDownloads = on) }
+                    graph.devices.announce()
+                    HandoffCheckJob.schedule(context, graph.settings.current)
+                }
+                Text(stringResource(R.string.settings_receive_downloads_hint), style = MaterialTheme.typography.bodySmall, color = PierrColors.TextFaint)
+                if (settings.receiveDownloads) {
+                    Spacer(Modifier.height(10.dp))
+                    var deviceName by remember { mutableStateOf(settings.deviceName.ifBlank { graph.devices.name }) }
+                    Field(deviceName, { value ->
+                        deviceName = value
+                        graph.settings.update { it.copy(deviceName = value.trim()) }
+                        graph.devices.announce()
+                    }, stringResource(R.string.settings_device_name), KeyboardType.Text)
+                }
             } else {
                 var user by remember { mutableStateOf("") }
                 var pass by remember { mutableStateOf("") }
@@ -284,7 +301,7 @@ fun SettingsScreen(bottomPadding: Dp) {
             if (settings.stremioAuthKey != null) {
                 ToggleRow(stringResource(R.string.settings_handoff_toggle), settings.handoffAlerts) { on ->
                     graph.settings.update { it.copy(handoffAlerts = on) }
-                    HandoffCheckJob.schedule(context, on, settings.alertsWifiOnly)
+                    HandoffCheckJob.schedule(context, graph.settings.current)
                     if (on && !permitted) requestPermission()
                 }
                 Text(stringResource(R.string.settings_handoff_note), style = MaterialTheme.typography.bodySmall, color = PierrColors.TextDim)
@@ -294,7 +311,7 @@ fun SettingsScreen(bottomPadding: Dp) {
                 ToggleRow(stringResource(R.string.settings_alerts_wifi_only), settings.alertsWifiOnly) { on ->
                     graph.settings.update { it.copy(alertsWifiOnly = on) }
                     EpisodeCheckJob.schedule(context, settings.episodeAlerts, on)
-                    HandoffCheckJob.schedule(context, settings.handoffAlerts && settings.stremioAuthKey != null, on)
+                    HandoffCheckJob.schedule(context, graph.settings.current)
                 }
                 Text(stringResource(R.string.settings_alerts_wifi_only_hint), style = MaterialTheme.typography.bodySmall, color = PierrColors.TextFaint)
             }

@@ -18,7 +18,9 @@ import com.synrg.pierr.data.WatchLog
 import com.synrg.pierr.data.WatchLogRepository
 import com.synrg.pierr.data.WatchlistData
 import com.synrg.pierr.data.WatchlistRepository
+import com.synrg.pierr.downloads.ReceivedDownloads
 import com.synrg.pierr.stremio.AddonRepository
+import com.synrg.pierr.stremio.Devices
 import com.synrg.pierr.stremio.StremioAccount
 import com.synrg.pierr.stremio.StremioSync
 import com.synrg.pierr.stremio.WatchedMarks
@@ -82,7 +84,14 @@ class AppGraph(val app: Application) {
     val addons: AddonRepository by lazy { AddonRepository(http, json, settings) }
     val trackers: TrackerScrape by lazy { TrackerScrape() }
     val stremio: StremioAccount by lazy { StremioAccount(http, json, settings, addons) }
-    val sync: StremioSync by lazy { StremioSync(stremio, addons, settings, progress, watchlist, meta, scope) }
+    val sync: StremioSync by lazy { StremioSync(stremio, addons, settings, progress, watchlist, meta, scope) { devices } }
+    val devices: Devices by lazy {
+        Devices(stremio, settings, downloads, scope, "android") {
+            android.provider.Settings.Global.getString(app.contentResolver, android.provider.Settings.Global.DEVICE_NAME)?.takeIf { it.isNotBlank() }
+                ?: listOf(android.os.Build.MANUFACTURER.replaceFirstChar { it.uppercase() }, android.os.Build.MODEL)
+                    .distinct().joinToString(" ")
+        }.also { it.onReceived = { received -> ReceivedDownloads.show(app, received) } }
+    }
     val marks: WatchedMarks by lazy { WatchedMarks(progress, sync) }
     val episodes: EpisodeCalendar by lazy {
         EpisodeCalendar(store("episodes.json", CalendarData.serializer(), CalendarData()), addons, meta, progress, watchlist, sync)
