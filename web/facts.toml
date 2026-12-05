@@ -5,7 +5,7 @@
 [project]
 name = "Pierr for Android"
 short_name = "Pierr"
-version = "0.13.2"
+version = "0.14.0"
 released = 2026-12-05
 license = "GPL-3.0-or-later"
 platforms = ["Android 10 or later"]
@@ -38,17 +38,17 @@ icon = "icon.svg"
 # ---------------------------------------------------------------- the release
 
 [facts.apk_mb]
-value = 21.0
+value = 21.1
 unit = "MB"
-what = "size of the arm64-v8a APK of 0.13.2 as published (21,049,341 bytes), in decimal MB; it includes the torrent engine, the FFmpeg audio decoder and Google's Cast library"
-source = "GitHub release v0.13.2, asset Pierr-0.13.2-arm64-v8a.apk (SHA-256 3d6c1c2460b783ea9eae0fe54f05db21bea36789e85923141a3ba8400f836443)"
+what = "size of the arm64-v8a APK of 0.14.0 as published (21,068,789 bytes), in decimal MB; it includes the torrent engine, the FFmpeg audio decoder and Google's Cast library"
+source = "GitHub release v0.14.0, asset Pierr-0.14.0-arm64-v8a.apk (SHA-256 1ce28ccb9f69e0a899a2ed6e8f5fae0b27b35056f06bde7177ae9ed0215c166a)"
 date = 2026-12-05
 
 [facts.apk_x86_64_mb]
-value = 22.8
+value = 22.9
 unit = "MB"
-what = "size of the x86_64 APK of 0.13.2 as published (22,844,556 bytes), in decimal MB"
-source = "GitHub release v0.13.2, asset Pierr-0.13.2-x86_64.apk (SHA-256 11891b1d123774498713d35078b2d44614fded9f9cc361b7915796fa43615647)"
+what = "size of the x86_64 APK of 0.14.0 as published (22,864,004 bytes), in decimal MB"
+source = "GitHub release v0.14.0, asset Pierr-0.14.0-x86_64.apk (SHA-256 02eec8d981a2ed917c047d67b941678325e84ef0316228be5b89043b45e8536f)"
 date = 2026-12-05
 
 [facts.min_android]
@@ -113,6 +113,29 @@ unit = "tests"
 what = "JVM unit tests: Stremio's watched-marks format, the subtitle reader, intro learning, and playing on a TV (the phone's server and a DLNA conversation with a pretend TV)"
 source = "app/src/test at v0.8.0, counted"
 date = 2026-11-27
+
+# ---------------------------------------------------------------- behavior added in 0.14.0 (from the source)
+
+[facts.foreground_check_s]
+value = 60
+unit = "s"
+what = "how often the app, while on screen and signed in, asks the Stremio account whether its library changed (a few bytes; it pulls only on a change): a download sent from another device, or something left there, shows up within this"
+source = "MainActivity.kt (repeatOnLifecycle loop) at v0.14.0"
+date = 2026-12-05
+
+[facts.device_shown_days]
+value = 60
+unit = "days"
+what = "how long a device not seen on the account stays in the \"Download on\" menu"
+source = "stremio/Devices.kt (SHOWN_MS) at v0.14.0"
+date = 2026-12-05
+
+[facts.send_window_days]
+value = 7
+unit = "days"
+what = "how long a download sent to another device waits to be started there; an older request is dropped"
+source = "stremio/Devices.kt (SEND_WINDOW_MS) at v0.14.0"
+date = 2026-12-05
 
 # ---------------------------------------------------------------- behavior added in 0.13.0 (from the source)
 
@@ -179,8 +202,8 @@ date = 2026-12-03
 [facts.handoff_check_min]
 value = 15
 unit = "minutes"
-what = "how often the background job checks the Stremio account for something left on another device; with any network since 0.13.1 (before, only on Wi-Fi or another unmetered network), or only on Wi-Fi with the \"Check only on Wi-Fi\" setting"
-source = "handoff/Handoff.kt (HandoffCheckJob, PERIOD_MS) at v0.11.0; core/PeriodicChecks.kt at v0.13.1"
+what = "how often the background job checks the Stremio account for something left on another device (and, since 0.14.0, downloads sent from one); with any network since 0.13.1 (before, only on Wi-Fi or another unmetered network), or only on Wi-Fi with the \"Check only on Wi-Fi\" setting"
+source = "handoff/Handoff.kt (HandoffCheckJob, PERIOD_MS) at v0.11.0; core/PeriodicChecks.kt at v0.13.1; scheduled for sent downloads too at v0.14.0"
 date = 2026-12-05
 
 [facts.dht_wait_s]
@@ -608,3 +631,21 @@ what = "the player after 20 s without a peer: \"Nobody seems to be sharing this\
 [media.settings_alerts_wifi]
 file = "settings-alerts-wifi.jpg"
 what = "Settings: Download on Wi-Fi only, and the alerts' Check only on Wi-Fi (off) with its note (0.13.1)"
+
+# Screenshots of 0.14.0 (a debug build of it) on the same emulator, 2026-12-05, status bar in demo mode, the "Open
+# Movies" addon with Tears of Steel. Unlike the others, a Stremio account was signed in, since the devices come from
+# it; the address on screen was replaced by you@example.com and the devices were given made-up names ("Living room
+# PC", "Pixel 7"). The notification came from a request written to the account the way Pierr for Windows writes one,
+# received by the background check with the app closed.
+
+[media.streams_download_on]
+file = "streams-download-on.jpg"
+what = "the stream sheet with a stream's download button open: \"Download on\" This phone or Living room PC (0.14.0)"
+
+[media.devices_received_notification]
+file = "devices-received-notification.jpg"
+what = "the \"Living room PC sent you a download\" notification (Tears of Steel · Tap to start downloading), in the expanded shade (0.14.0)"
+
+[media.settings_devices]
+file = "settings-devices.jpg"
+what = "Settings: the Stremio account section with \"Take downloads from your other devices\" and this device's name (0.14.0)"

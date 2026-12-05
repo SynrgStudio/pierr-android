@@ -18,6 +18,8 @@ only).
   the phone, and a menu per title to pause, resume, cancel or delete. A download shows "Waiting for Wi-Fi" when it
   is held back by the Wi-Fi-only setting.
 - **Wi-Fi only** by default (Settings → Downloads).
+- **On another device:** since 0.14.0, with other devices on the Stremio account, the button asks where: this phone
+  or one of them (see "Download on another device" in `stremio.md`).
 - **Offline:** a downloaded title plays from the phone with no connection; in a series, the next episode also plays
   from the downloads.
 

@@ -47,12 +47,13 @@ These rules come before everything else in this corpus.
      app's own screen already does).
    *Why: licenses and honesty about the pictures.*
 
-7. **Only what a release has.** The corpus describes 0.13.2. Nothing that isn't in a published release is announced
+7. **Only what a release has.** The corpus describes 0.14.0. Nothing that isn't in a published release is announced
    or shown, and `limits.md` is not a roadmap.
    *Why: someone who installs the app from the page must find what the page shows.*
 
 8. **No personal data.** No account emails, device names or addresses, IPs, disk paths or user names. The pictures
-   were taken with no Stremio account signed in.
+   show no account data: they were taken with no Stremio account signed in, except the three of 0.14.0's
+   "Download on" (`facts.toml` says how: the address shows as you@example.com, the devices have made-up names).
    *Why: privacy.*
 
 9. **Not on any store.** Don't say or suggest it is on Google Play, F-Droid or any other store, and don't use

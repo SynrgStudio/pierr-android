@@ -15,7 +15,8 @@ updated: 2026-11-27
 ## Data and accounts
 
 - **No Pierr account and no Pierr server.** Settings, progress, lists and downloads live on the phone; with a
-  Stremio account, progress, library and watched marks also go to the user's own Stremio account.
+  Stremio account, progress, library and watched marks also go to the user's own Stremio account, and (since
+  0.14.0) each Pierr install's name and a downloads-to-start list for it, as hidden records of the same library.
 - **The Stremio password is never stored:** it is used once to start a session, and only the session key is kept.
 - **No analytics, ads, crash reporting or tracking libraries** in the app's own code. No API keys in the APK
   (`api_keys_in_apk`). The one outside library that reports to its maker is Google's Cast library, needed for

@@ -1,11 +1,13 @@
 ---
 title: The Stremio account and sync
 status: stable
-updated: 2026-11-26
+updated: 2026-12-05
 ---
 
 Pictures: `home.jpg` (the sign-in card), `settings-account-addons.jpg`, `home-handoff.jpg` (the "Pick up where you
-left off" card), `handoff-notification.jpg` (the "Keep watching here?" notification with Download the rest).
+left off" card), `handoff-notification.jpg` (the "Keep watching here?" notification with Download the rest),
+`streams-download-on.jpg` ("Download on" a stream), `devices-received-notification.jpg` (a download sent from the
+computer), `settings-devices.jpg` (the account section with "Take downloads from your other devices").
 
 ## Signing in
 
@@ -75,3 +77,25 @@ library records.
   show. The other device continues from the same stream without asking; Pierr for Windows reads and writes the same
   record. Files from the phone's storage are not shared.
 - Stremio itself shows the new position in its Continue watching, but doesn't send notifications for it.
+
+## Download on another device
+
+Since 0.14.0, a stream can be downloaded on another device signed in to the same account (another phone with Pierr
+0.14.0, or Pierr for Windows 0.4.0), from the phone and the other way around. Like Keep watching, there is no server
+of Pierr's own: the request is a hidden record in the account's library.
+
+- **Choosing:** when the account has other devices, a stream's download button opens a menu: "Download on" this
+  phone, or one of the others by name (a phone or computer icon). With no other devices it downloads here, as before.
+- **Arriving:** the other device starts it the next time it checks the account: within a minute with Pierr open (the
+  app looks every `foreground_check_s` seconds while on screen), or at the background check every
+  `handoff_check_min` minutes on a phone. A request older than `send_window_days` days is not started.
+- **With Pierr closed on the phone:** Android doesn't let an app start a download by itself from the background, so a
+  notification says what came in ("Living room PC sent you a download · Tears of Steel · Tap to start downloading");
+  tapping it starts the download, with the usual progress notification. Pierr for Windows starts it on its own and
+  shows a Windows notification.
+- **The devices:** each install writes a card in the account (a name, phone or computer, and when it was last seen),
+  at most once a day or when its name or switch changes. Devices not seen for `device_shown_days` days drop out of
+  the menu. The name is the phone's own until changed in Settings → Stremio account, where **Take downloads from
+  your other devices** (on by default) also takes the phone out of the others' menus.
+- **What travels:** the title, the episode and the stream (a torrent or a link), not files from the phone's storage.
+  The download follows the receiving device's own settings (Wi-Fi only, storage).

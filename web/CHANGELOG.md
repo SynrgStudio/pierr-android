@@ -1,5 +1,18 @@
 # Changes to Pierr for Android's corpus
 
+## 2026-12-05 (0.14.0)
+
+- For Pierr for Android 0.14.0: "Download on another device".
+- `facts.toml`: version; APK sizes of the published release (21.1 and 22.9 MB); new behavior facts
+  `foreground_check_s`, `device_shown_days`, `send_window_days`; `handoff_check_min` also covers downloads sent here.
+- `stremio.md`: a "Download on another device" section. `downloads.md`: the download button can ask where.
+  `privacy-and-content.md`: what the account now also holds (each install's name and the downloads sent to it, as
+  hidden records). `rules.md`: rule 7 says 0.14.0; rule 8 says how the three new pictures were taken with an account.
+- New pictures: `streams-download-on.jpg`, `devices-received-notification.jpg`, `settings-devices.jpg` (an account
+  signed in, its address shown as you@example.com, made-up device names; see the note above them in `facts.toml`).
+- What stops being true: "a download can only be started on the device you're using"; "with the app open, something
+  left on another device is only picked up when the app opens or comes back" (now also every minute while on screen).
+
 ## 2026-12-05 (0.13.2)
 
 - For Pierr for Android 0.13.2, a fix release: the update card's short notes no longer list headings ("### New").
