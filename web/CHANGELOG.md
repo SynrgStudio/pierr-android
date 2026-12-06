@@ -10,6 +10,15 @@
 - Pictures: those with the tab bar show the old five tabs, and `downloads.jpg` shows the old header with a back
   button and no tab bar. Not retaken yet.
 
+## 2026-12-06 (0.14.2 pictures)
+
+- Retaken with 0.14.2's six-tab bar, in the same state as before (no Stremio account, the demo addon, Tears of Steel
+  halfway and downloaded, Percy Jackson and Blade Runner 2099 in My list): `home.jpg`, `continue.jpg`, `search.jpg`,
+  `my-list.jpg`, `downloads.jpg`, `settings-account-addons.jpg`.
+- `my-list.jpg` now has only the stats button; `downloads.jpg` is the tab (no back button). `facts.toml`: their
+  descriptions. `downloads.md`: `my-list.jpg` is no longer one of its pictures.
+- Other pictures with the tab bar (title pages, player, settings sections) still show five tabs.
+
 ## 2026-12-05 (0.14.1)
 
 - For Pierr for Android 0.14.1, a fix release.

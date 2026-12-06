@@ -524,11 +524,11 @@ what = "the Continue tab further down: Coming soon, with release days"
 
 [media.my_list]
 file = "my-list.jpg"
-what = "My list, with the Downloads and stats buttons"
+what = "My list, with the stats button"
 
 [media.downloads]
 file = "downloads.jpg"
-what = "Downloads: a movie saved for offline, with the space used and free"
+what = "the Downloads tab: a movie saved for offline, with the space used and free"
 
 [media.settings_account_addons]
 file = "settings-account-addons.jpg"

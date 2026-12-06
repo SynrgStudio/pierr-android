@@ -4,7 +4,7 @@ status: stable
 updated: 2026-12-05
 ---
 
-Pictures: `streams.jpg` (the ⬇ button on a stream), `downloads.jpg`, `my-list.jpg`, `settings-automatic.jpg`
+Pictures: `streams.jpg` (the ⬇ button on a stream), `downloads.jpg`, `settings-automatic.jpg`
 (smart downloads and the SD card), `handoff-notification.jpg` and `continue-download-rest.jpg` (the two places to start
 "Download the rest"), `downloads-rest.jpg` (a saved rest, "From 6:15"), `settings-alerts-wifi.jpg` (Download on Wi-Fi
 only).
