@@ -55,24 +55,21 @@ import com.synrg.pierr.downloads.DownloadStatus
 import com.synrg.pierr.downloads.formatBytes
 import com.synrg.pierr.graph
 import com.synrg.pierr.ui.components.MessageBlock
-import com.synrg.pierr.ui.components.RoundIconButton
 import com.synrg.pierr.ui.theme.HIcons
 import com.synrg.pierr.ui.theme.PierrColors
 
 /** Downloaded and downloading movies and episodes: tap a finished one to watch it offline. */
 @Composable
-fun DownloadsScreen(bottomPadding: Dp, onBack: () -> Unit, onPlay: (DownloadItem) -> Unit) {
+fun DownloadsScreen(bottomPadding: Dp, onPlay: (DownloadItem) -> Unit) {
     val graph = LocalContext.current.graph
     val data by graph.downloads.items.collectAsStateWithLifecycle()
     val speeds by graph.downloads.speed.collectAsStateWithLifecycle()
     val items = data.items.sortedByDescending { it.addedAt }
 
     Column(Modifier.fillMaxSize().background(PierrColors.Bg).statusBarsPadding()) {
-        Row(Modifier.padding(start = 12.dp, top = 8.dp, end = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-            RoundIconButton(HIcons.Back, stringResource(R.string.downloads_back), onBack)
-            Spacer(Modifier.width(12.dp))
+        Row(Modifier.padding(start = 20.dp, top = 12.dp, end = 16.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
-                Text(stringResource(R.string.downloads_title), style = MaterialTheme.typography.headlineSmall)
+                Text(stringResource(R.string.downloads_title), style = MaterialTheme.typography.headlineMedium)
                 val used = items.sumOf { it.savedBytes }
                 val free = remember(items.size) { runCatching { StatFs(graph.downloads.dir.path).availableBytes }.getOrDefault(0L) }
                 Text(

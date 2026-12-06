@@ -14,6 +14,13 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.layout.defaultMinSize
+import androidx.compose.foundation.layout.offset
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.runtime.collectAsState
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -38,6 +45,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -99,6 +107,7 @@ private val tabs = listOf(
     Tab(ContinueRoute, R.string.nav_continue, HIcons.History),
     Tab(SearchRoute, R.string.nav_search, HIcons.Search),
     Tab(LibraryRoute, R.string.nav_library, HIcons.Bookmark),
+    Tab(DownloadsRoute, R.string.nav_downloads, HIcons.Download),
     Tab(SettingsRoute, R.string.nav_settings, HIcons.Settings),
 )
 
@@ -148,7 +157,7 @@ fun PierrRoot(links: MutableStateFlow<AppLink?>) {
             when (link) {
                 is AppLink.Open -> nav.navigate(DetailRoute(link.type.tmdb, link.id, season = link.season))
                 is AppLink.Resume -> graph.progress.get(link.progressKey)?.let(::resume)
-                AppLink.Downloads -> nav.navigate(DownloadsRoute) { launchSingleTop = true }
+                AppLink.Downloads -> switchTab(nav, DownloadsRoute)
             }
         }
     }
@@ -189,12 +198,11 @@ fun PierrRoot(links: MutableStateFlow<AppLink?>) {
                 SearchScreen(vm, bottomPadding, onOpen = { open(it) })
             }
             composable<LibraryRoute> {
-                LibraryScreen(bottomPadding, onOpen = { open(it) }, onDownloads = { nav.navigate(DownloadsRoute) }, onStats = { nav.navigate(StatsRoute) })
+                LibraryScreen(bottomPadding, onOpen = { open(it) }, onStats = { nav.navigate(StatsRoute) })
             }
             composable<DownloadsRoute> {
                 DownloadsScreen(
-                    bottomPadding = 16.dp,
-                    onBack = { nav.popBackStack() },
+                    bottomPadding = bottomPadding,
                     onPlay = { item ->
                         val resumeAt = graph.progress.get(item.id)?.takeIf { !it.finished && it.positionMs > 30_000 }?.positionMs ?: 0L
                         play(item.playback(resumeAt))
@@ -246,6 +254,8 @@ private fun switchTab(nav: NavHostController, route: Any) {
 @Composable
 private fun BottomBar(nav: NavHostController, hazeState: HazeState, destination: androidx.navigation.NavDestination?) {
     val shape = RoundedCornerShape(26.dp)
+    val downloads by LocalContext.current.graph.downloads.items.collectAsState()
+    val downloading = downloads.items.count { it.active }
     Row(
         Modifier
             .navigationBarsPadding()
@@ -285,12 +295,25 @@ private fun BottomBar(nav: NavHostController, hazeState: HazeState, destination:
                         .padding(horizontal = 14.dp, vertical = 3.dp),
                 ) {
                     Icon(tab.icon, label, tint = if (selected) PierrColors.Accent else PierrColors.TextDim, modifier = Modifier.size(22.dp))
+                    // What is downloading, on the Downloads icon.
+                    if (tab.route == DownloadsRoute && downloading > 0) {
+                        Text(
+                            downloading.toString(),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = PierrColors.OnAccent,
+                            modifier = Modifier.align(Alignment.TopEnd).offset(x = 10.dp, y = (-2).dp)
+                                .background(PierrColors.Accent, CircleShape).defaultMinSize(minWidth = 16.dp).padding(horizontal = 4.dp),
+                            textAlign = TextAlign.Center,
+                        )
+                    }
                 }
-                Text(
+                // Six tabs on a 360 dp phone: a long label ("Minha lista") shrinks rather than cut.
+                val style = MaterialTheme.typography.labelSmall
+                BasicText(
                     label,
-                    style = MaterialTheme.typography.labelSmall,
-                    color = if (selected) PierrColors.Text else PierrColors.TextFaint,
+                    style = style.copy(color = if (selected) PierrColors.Text else PierrColors.TextFaint),
                     maxLines = 1,
+                    autoSize = TextAutoSize.StepBased(minFontSize = 8.sp, maxFontSize = style.fontSize, stepSize = 0.5.sp),
                     modifier = Modifier.padding(top = 3.dp),
                 )
             }

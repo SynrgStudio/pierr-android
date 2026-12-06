@@ -1,8 +1,6 @@
 package com.synrg.pierr.ui.library
 
-import androidx.compose.foundation.layout.width
 
-import androidx.compose.foundation.layout.Spacer
 
 import com.synrg.pierr.ui.components.RoundIconButton
 
@@ -31,9 +29,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.synrg.pierr.R
 import com.synrg.pierr.data.MediaItem
-import com.synrg.pierr.downloads.DownloadStatus
 import com.synrg.pierr.graph
-import com.synrg.pierr.ui.components.GlassButton
 import com.synrg.pierr.ui.theme.HIcons
 import androidx.compose.foundation.layout.Row
 import androidx.compose.ui.Alignment
@@ -42,27 +38,14 @@ import com.synrg.pierr.ui.components.PosterCard
 import com.synrg.pierr.ui.theme.PierrColors
 
 @Composable
-fun LibraryScreen(bottomPadding: Dp, onOpen: (MediaItem) -> Unit, onDownloads: () -> Unit, onStats: () -> Unit) {
+fun LibraryScreen(bottomPadding: Dp, onOpen: (MediaItem) -> Unit, onStats: () -> Unit) {
     val graph = LocalContext.current.graph
     val items by remember { graph.watchlist.items }.collectAsState(initial = emptyList())
-    val downloads by graph.downloads.items.collectAsState()
 
     Column(Modifier.fillMaxSize().background(PierrColors.Bg).statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().padding(start = 20.dp, top = 12.dp, end = 16.dp), verticalAlignment = Alignment.CenterVertically) {
             Text(stringResource(R.string.library_title), style = MaterialTheme.typography.headlineMedium, modifier = Modifier.weight(1f))
             RoundIconButton(HIcons.Chart, stringResource(R.string.stats_title), onStats, size = 46.dp)
-            Spacer(Modifier.width(8.dp))
-            val active = downloads.items.count { it.active }
-            val done = downloads.items.count { it.status == DownloadStatus.Done }
-            GlassButton(
-                when {
-                    active > 0 -> stringResource(R.string.library_downloads_count, active)
-                    done > 0 -> stringResource(R.string.library_downloads_count, done)
-                    else -> stringResource(R.string.library_downloads)
-                },
-                HIcons.Download,
-                onDownloads,
-            )
         }
         if (items.isEmpty()) {
             Box(Modifier.fillMaxSize()) {
