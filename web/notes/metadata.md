@@ -25,7 +25,7 @@ Pictures: `home.jpg`, `home-rows.jpg`, `title-series.jpg`, `title-episodes.jpg`,
 - **Rows:** Continue watching, trending this week, popular movies, popular series, new releases, anime, new series,
   sci-fi, comedy and horror (more with a TMDB key).
 - **Floating tab bar** at the bottom, translucent with a blur of what scrolls under it: Home, Continue, Search,
-  My list, Settings.
+  My list, Downloads (since 0.14.2), Settings. On a narrow phone a label that doesn't fit gets a little smaller.
 - **Opens full:** Home first draws what is in the HTTP cache, even if old, and refreshes behind it, so there is no
   empty screen while the network answers.
 

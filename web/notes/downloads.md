@@ -14,7 +14,8 @@ only).
 - Every stream in the stream sheet has a ⬇ button: it saves that movie or episode to the phone.
 - Downloads keep going in the background, with a progress notification, and a second one when a title is ready to
   watch offline.
-- They live in My list → Downloads, with progress, speed and size while downloading, the space used and free on
+- They live in the **Downloads** tab of the bottom bar (since 0.14.2; before, My list → Downloads), whose icon
+  shows how many are downloading, with progress, speed and size while downloading, the space used and free on
   the phone, and a menu per title to pause, resume, cancel or delete. A download shows "Waiting for Wi-Fi" when it
   is held back by the Wi-Fi-only setting.
 - **Wi-Fi only** by default (Settings → Downloads).

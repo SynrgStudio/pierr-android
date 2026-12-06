@@ -1,5 +1,15 @@
 # Changes to Pierr for Android's corpus
 
+## 2026-12-06 (0.14.2)
+
+- For Pierr for Android 0.14.2: Downloads becomes a tab of the bottom bar, between My list and Settings, with the
+  number of active downloads on its icon. My list keeps only the stats button. Download notifications open the tab.
+- `facts.toml`: version; APK sizes of the published release (21.1 and 22.9 MB, unchanged when rounded).
+- `downloads.md`: where downloads live. `metadata.md`: the tab bar's six tabs. `rules.md`: rule 7 says 0.14.2.
+- What stops being true: "Downloads is in My list" (a button there), and "the tab bar has five tabs".
+- Pictures: those with the tab bar show the old five tabs, and `downloads.jpg` shows the old header with a back
+  button and no tab bar. Not retaken yet.
+
 ## 2026-12-05 (0.14.1)
 
 - For Pierr for Android 0.14.1, a fix release.
