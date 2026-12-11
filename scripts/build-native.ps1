@@ -8,6 +8,9 @@ if (-not $NdkHome) { throw 'The NDK is missing: sdkmanager --install "ndk;29.0.1
 $cargo = Join-Path $env:USERPROFILE '.cargo\bin\cargo.exe'
 $bin = Join-Path $NdkHome 'toolchains\llvm\prebuilt\windows-x86_64\bin'
 $targets = @{ 'arm64-v8a' = 'aarch64-linux-android'; 'x86_64' = 'x86_64-linux-android' }
+# Cargo's build folder: PIERR_ANDROID_NATIVE_TARGET (a Dev Drive here), else native\target.
+$targetDir = if ($env:PIERR_ANDROID_NATIVE_TARGET) { $env:PIERR_ANDROID_NATIVE_TARGET } else { Join-Path $ProjectRoot 'native\target' }
+$env:CARGO_TARGET_DIR = $targetDir
 
 foreach ($a in $Abi) {
     $t = $targets[$a]
@@ -26,7 +29,7 @@ foreach ($a in $Abi) {
     if ($code -ne 0) { throw "Build failed for $a" }
     $out = Join-Path $ProjectRoot "app\src\main\jniLibs\$a"
     New-Item -ItemType Directory -Force $out | Out-Null
-    Copy-Item (Join-Path $ProjectRoot "native\target\$t\release\libpierr_torrent.so") $out -Force
+    Copy-Item (Join-Path $targetDir "$t\release\libpierr_torrent.so") $out -Force
     $size = [math]::Round((Get-Item (Join-Path $out 'libpierr_torrent.so')).Length / 1MB, 1)
     "$a done ($size MB)"
 }
